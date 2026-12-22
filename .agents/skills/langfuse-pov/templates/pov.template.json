@@ -1,0 +1,123 @@
+{
+  "schema": "langfuse-pov/1",
+  "lang": "en",
+  "customer": "{customer}",
+  "app": "{app}",
+  "version": "v1",
+  "date": "{today}",
+  "window": "{W1 start} to {readout date} (5 weeks)",
+  "deployment": {"type": "{Cloud | Self-hosted Enterprise | Not decided}", "plan": "", "addons": [], "version": ""},
+  "tracker": {
+    "file": "{today}-{customer slug}-langfuse-pov-tracker.xlsx",
+    "url": ""
+  },
+  "people": [
+    {"name": "{customer lead}", "org": "{customer}", "role": "{role}", "lead": true},
+    {"name": "{SA name}", "org": "ClickHouse", "role": "Solutions Architect", "lead": true}
+  ],
+  "needs_input": [
+    {"section": "value", "text": "Your business metric and the targets that matter to you", "log": "L-02"},
+    {"section": "criteria", "text": "Confirm, change, or drop each proposed criterion", "log": "L-01"},
+    {"section": "scope", "text": "Your priority use cases and test environment", "log": "L-03"},
+    {"section": "timeline", "text": "Assumes a start on {W1 start}; tell us if your team needs a different one", "log": "L-03"},
+    {"section": "decision", "text": "Your decision maker and readout date", "log": "L-04"}
+  ],
+  "deck": {
+    "use_case": "{The agent or product and who it serves, one sentence of 75 characters or fewer}",
+    "question": "{The one question this POV answers, 120 characters or fewer}",
+    "journeys": ["{Top customer journey 1, in their words}", "{Top journey 2; empty list if they have not named them}"],
+    "known": ["{Stack and environment}", "{Volume}", "{Deadline or driver}"]
+  },
+  "value": {
+    "outcomes": [
+      {"outcome": "Catch quality problems before users do", "detail": "Wrong or unsafe answers surface as scores, not complaints", "target": "Baseline measured in the POV; target agreed at the readout", "proven_by": ["SC-3"], "measured_in": "Langfuse", "status": "Proposed"},
+      {"outcome": "Ship changes without guessing", "detail": "Every prompt, model, or tool change scored before it ships", "target": "Scores on every change before release", "proven_by": ["SC-4", "SC-5"], "measured_in": "Langfuse", "status": "Proposed"},
+      {"outcome": "Find and fix issues in minutes", "detail": "Any conversation reconstructed step by step", "target": "Root cause read from the trace", "proven_by": ["SC-1"], "measured_in": "Langfuse", "status": "Proposed"},
+      {"outcome": "Control model cost", "detail": "Cost per user, model, and use case", "target": "Every cost change backed by a scored comparison", "proven_by": ["FR-03", "FR-11"], "measured_in": "Langfuse", "status": "Proposed"},
+      {"outcome": "Move the metric {app} exists for", "detail": "Your outcome metric, joined to Langfuse scores on session and user IDs", "target": "Named with you in week 1 (L-02)", "proven_by": ["TR-06"], "measured_in": "Your BI", "status": "Proposed"}
+    ],
+    "delivered": []
+  },
+  "objective": [
+    "You're building {app}, {one line: what it does and for whom}. This POV answers one question: {the question the technical decision turns on, ending in a question mark}",
+    "Success means every Must requirement under an agreed criterion passes by the {readout date} readout. Both teams update the shared tracker, and the weekly sync reviews it. Proposed criteria follow the [Langfuse workshop](https://langfuse.com/workshop)."
+  ],
+  "criteria": [
+    {"id": "SC-1", "title": "Full visibility into every {app} step", "measure": "20 sampled requests traced in full, grouped by session and user", "status": "Proposed"},
+    {"id": "SC-2", "title": "Prompt changes ship without a deploy", "measure": "A label move puts a new version live; traces show which version answered", "status": "Proposed"},
+    {"id": "SC-3", "title": "Your failure modes caught on live traffic", "measure": "Seeded examples of each failure mode flagged for review", "status": "Proposed"},
+    {"id": "SC-4", "title": "Changes tested against a reusable test set", "measure": "A test set built with your domain experts, scored end to end", "status": "Proposed"},
+    {"id": "SC-5", "title": "Fixes proven side by side before they ship", "measure": "One change rerun and compared with the baseline", "status": "Proposed"},
+    {"id": "SC-6", "title": "Fits your platform and security requirements", "measure": "Deployment, sign-in, data handling, integration, and scale validated", "status": "Proposed"}
+  ],
+  "scope": {
+    "in": [
+      "{priority use cases}",
+      "{environment: staging, replay of production traffic, or both}",
+      "{deployment: Langfuse Cloud region, or self-hosted}"
+    ],
+    "out": [
+      "Blocking unsafe answers at runtime: your guardrail layer does that; Langfuse measures how often it fires",
+      "Business metrics like conversion: they stay in your BI, joined on session and user IDs",
+      "Production-scale sizing"
+    ]
+  },
+  "prereqs": [
+    {"id": "P-01", "item": "Langfuse project in the agreed deployment and region", "owner": "{SA name}", "due": "{W1 start}", "status": "Open", "notes": ""},
+    {"id": "P-02", "item": "API keys in your secrets manager", "owner": "{customer lead}", "due": "{W1 start}", "status": "Open", "notes": ""},
+    {"id": "P-03", "item": "A non-production {app} environment to instrument", "owner": "{customer lead}", "due": "{W1 start}", "status": "Open", "notes": ""},
+    {"id": "P-04", "item": "Enablement session: tracing and prompt management", "owner": "{SA name}", "due": "{W1 end}", "status": "Open", "notes": ""},
+    {"id": "P-05", "item": "Model access for automated evaluators", "owner": "{customer lead}", "due": "{W2 end}", "status": "Open", "notes": "For FR-06"},
+    {"id": "P-06", "item": "Domain experts, about 3 hours each, to review test-set criteria", "owner": "{customer lead}", "due": "{W3 end}", "status": "Open", "notes": "For FR-09"}
+  ],
+  "timeline": [
+    {"when": "{W1 dates}", "focus": "Setup, tracing, sign-in", "criteria": "SC-1, SC-6"},
+    {"when": "{W2 dates}", "focus": "Prompt management, data masking", "criteria": "SC-2, SC-6"},
+    {"when": "{W3 dates}", "focus": "Monitoring, test set", "criteria": "SC-3, SC-4"},
+    {"when": "{W4 dates}", "focus": "Experiments, side-by-side comparison", "criteria": "SC-4, SC-5"},
+    {"when": "{W5 dates}", "focus": "Readout", "criteria": "All"}
+  ],
+  "decision": {
+    "rule": "Every Must requirement under an agreed criterion passes. Should requirements inform the readout.",
+    "readout": "{readout date}, a joint review of the tracker",
+    "decision_makers": "{customer decision maker} for {customer}; {SA name} for ClickHouse"
+  },
+  "requirements": [
+    {"id": "FR-01", "type": "Functional", "area": "Tracing", "requirement": "One trace per request: agent root, generations, and tool calls as children", "acceptance": "20 sampled requests show the full tree", "criterion": "SC-1", "priority": "Must", "origin": "Proposed", "owner": "Joint", "target": "{W1 end}", "status": "Not started", "evidence": "", "docs": {"label": "Tracing", "url": "https://langfuse.com/docs/observability/overview"}, "notes": "", "updated": "{today}"},
+    {"id": "FR-02", "type": "Functional", "area": "Tracing", "requirement": "Traces carry session and user IDs", "acceptance": "One session ID returns every turn of that conversation", "criterion": "SC-1", "priority": "Must", "origin": "Proposed", "owner": "Joint", "target": "{W1 end}", "status": "Not started", "evidence": "", "docs": {"label": "Sessions", "url": "https://langfuse.com/docs/observability/features/sessions"}, "notes": "", "updated": "{today}"},
+    {"id": "FR-03", "type": "Functional", "area": "Tracing", "requirement": "Token usage, cost, and latency on every generation", "acceptance": "Cost and latency visible per trace, model, and user", "criterion": "SC-1", "priority": "Should", "origin": "Proposed", "owner": "Joint", "target": "{W1 end}", "status": "Not started", "evidence": "", "docs": {"label": "Token and cost tracking", "url": "https://langfuse.com/docs/observability/features/token-and-cost-tracking"}, "notes": "", "updated": "{today}"},
+    {"id": "FR-04", "type": "Functional", "area": "Prompt management", "requirement": "The main {app} prompt lives in Langfuse, versioned", "acceptance": "Current prompt imported; each edit creates a version", "criterion": "SC-2", "priority": "Must", "origin": "Proposed", "owner": "Joint", "target": "{W2 end}", "status": "Not started", "evidence": "", "docs": {"label": "Prompt version control", "url": "https://langfuse.com/docs/prompt-management/features/prompt-version-control"}, "notes": "", "updated": "{today}"},
+    {"id": "FR-05", "type": "Functional", "area": "Prompt management", "requirement": "Moving the production label changes the live prompt with no deploy; traces record the version", "acceptance": "Label moved on staging; new traces link to the new version", "criterion": "SC-2", "priority": "Must", "origin": "Proposed", "owner": "Joint", "target": "{W2 end}", "status": "Not started", "evidence": "", "docs": {"label": "Link prompts to traces", "url": "https://langfuse.com/docs/prompt-management/features/link-to-traces"}, "notes": "Running instances pick up the change within the SDK cache window, 60 seconds by default", "updated": "{today}"},
+    {"id": "FR-06", "type": "Functional", "area": "Monitoring", "requirement": "Your top failure modes scored on live traffic by automated evaluators", "acceptance": "Seeded examples of each failure mode are flagged", "criterion": "SC-3", "priority": "Must", "origin": "Proposed", "owner": "Joint", "target": "{W3 end}", "status": "Not started", "evidence": "", "docs": {"label": "LLM-as-a-judge", "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"}, "notes": "Failure modes named in L-02", "requires": {"min_version": "3.153.0"}, "updated": "{today}"},
+    {"id": "FR-07", "type": "Functional", "area": "Monitoring", "requirement": "Out-of-scope requests and user disagreement flagged for review", "acceptance": "Both scored on sampled traffic, in one review view", "criterion": "SC-3", "priority": "Should", "origin": "Proposed", "owner": "Joint", "target": "{W3 end}", "status": "Not started", "evidence": "", "docs": {"label": "LLM-as-a-judge", "url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge"}, "notes": "", "updated": "{today}"},
+    {"id": "FR-08", "type": "Functional", "area": "Monitoring", "requirement": "A dashboard of quality, cost, and latency by use case", "acceptance": "One dashboard, filterable by use case", "criterion": "SC-3", "priority": "Should", "origin": "Proposed", "owner": "Joint", "target": "{W3 end}", "status": "Not started", "evidence": "", "docs": {"label": "Custom dashboards", "url": "https://langfuse.com/docs/metrics/features/custom-dashboards"}, "notes": "", "updated": "{today}"},
+    {"id": "FR-09", "type": "Functional", "area": "Datasets", "requirement": "A test set from your product scope and real conversations, with good-answer criteria", "acceptance": "Approved by your domain experts", "criterion": "SC-4", "priority": "Must", "origin": "Proposed", "owner": "Joint", "target": "{W3 end}", "status": "Not started", "evidence": "", "docs": {"label": "Datasets", "url": "https://langfuse.com/docs/evaluation/experiments/datasets"}, "notes": "", "updated": "{today}"},
+    {"id": "FR-10", "type": "Functional", "area": "Experiments", "requirement": "{app} runs on the test set with evaluators attached", "acceptance": "One full run, every item scored", "criterion": "SC-4", "priority": "Must", "origin": "Proposed", "owner": "Joint", "target": "{W4 end}", "status": "Not started", "evidence": "", "docs": {"label": "Experiments via SDK", "url": "https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk"}, "notes": "Expected outputs count only when an evaluator compares against them", "updated": "{today}"},
+    {"id": "FR-11", "type": "Functional", "area": "Evaluation", "requirement": "One prompt or model change rerun and compared side by side with the baseline", "acceptance": "Per-item score changes shown; decision logged", "criterion": "SC-5", "priority": "Must", "origin": "Proposed", "owner": "Joint", "target": "{W4 end}", "status": "Not started", "evidence": "", "docs": {"label": "Experiments", "url": "https://langfuse.com/docs/evaluation/experiments/overview"}, "notes": "", "updated": "{today}"},
+    {"id": "FR-12", "type": "Functional", "area": "Evaluation", "requirement": "Automated scores agree with your reviewers on a jointly labeled sample", "acceptance": "Agreement target set together by week 3", "criterion": "SC-5", "priority": "Should", "origin": "Proposed", "owner": "Joint", "target": "{W4 end}", "status": "Not started", "evidence": "", "docs": {"label": "Annotation queues", "url": "https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues"}, "notes": "", "updated": "{today}"},
+    {"id": "FR-13", "type": "Functional", "area": "Evaluation", "requirement": "The comparison runs on every change, with scores posted in code review", "acceptance": "A seeded regression fails the check", "criterion": "SC-5", "priority": "Should", "origin": "Proposed", "owner": "Joint", "target": "{W5 end}", "status": "Not started", "evidence": "", "docs": {"label": "Experiments in CI/CD", "url": "https://langfuse.com/docs/evaluation/experiments/experiments-ci-cd"}, "notes": "Thresholds live in your experiment script; the action fails the job when it flags a regression", "updated": "{today}"},
+    {"id": "TR-01", "type": "Technical", "area": "Deployment", "requirement": "Deployment and region meet your data-residency requirements", "acceptance": "Project live in the agreed deployment and region", "criterion": "SC-6", "priority": "Must", "origin": "Proposed", "owner": "Joint", "target": "{W1 end}", "status": "Not started", "evidence": "", "docs": {"label": "Data regions", "url": "https://langfuse.com/security/data-regions"}, "notes": "", "updated": "{today}"},
+    {"id": "TR-02", "type": "Technical", "area": "Security", "requirement": "Sign-in through your identity provider, with engineer and reviewer roles", "acceptance": "Your team signs in through SSO with the right roles", "criterion": "SC-6", "priority": "Must", "origin": "Proposed", "owner": "Joint", "target": "{W1 end}", "status": "Not started", "evidence": "", "docs": {"label": "Authentication and SSO", "url": "https://langfuse.com/docs/administration/authentication-and-sso"}, "notes": "", "requires": {"cloud": ["Pro+Teams", "Enterprise"]}, "updated": "{today}"},
+    {"id": "TR-03", "type": "Technical", "area": "Data handling", "requirement": "Sensitive data masked before traces leave your environment", "acceptance": "Seeded personal data appears masked", "criterion": "SC-6", "priority": "Must", "origin": "Proposed", "owner": "Joint", "target": "{W2 end}", "status": "Not started", "evidence": "", "docs": {"label": "Masking", "url": "https://langfuse.com/docs/observability/features/masking"}, "notes": "", "updated": "{today}"},
+    {"id": "TR-04", "type": "Technical", "area": "Integration", "requirement": "Tracing works with your framework and model provider, no agent-logic changes", "acceptance": "Added through the native integration or OpenTelemetry", "criterion": "SC-6", "priority": "Must", "origin": "Proposed", "owner": "Joint", "target": "{W1 end}", "status": "Not started", "evidence": "", "docs": {"label": "Integrations", "url": "https://langfuse.com/integrations"}, "notes": "", "updated": "{today}"},
+    {"id": "TR-05", "type": "Technical", "area": "Data handling", "requirement": "Trace retention matches your data policy", "acceptance": "Retention agreed and configured", "criterion": "SC-6", "priority": "Should", "origin": "Proposed", "owner": "Joint", "target": "{W2 end}", "status": "Not started", "evidence": "", "docs": {"label": "Data retention", "url": "https://langfuse.com/docs/administration/data-retention"}, "notes": "{plan availability, re-checked this run}", "requires": {"cloud": ["Pro"]}, "updated": "{today}"},
+    {"id": "TR-06", "type": "Technical", "area": "Integration", "requirement": "Your business metric joins to Langfuse scores in your BI", "acceptance": "One sample join query runs on your side", "criterion": "SC-6", "priority": "Should", "origin": "Proposed", "owner": "Joint", "target": "{W5 end}", "status": "Not started", "evidence": "", "docs": {"label": "Data platform", "url": "https://langfuse.com/docs/api-and-data-platform/overview"}, "notes": "", "updated": "{today}"},
+    {"id": "TR-07", "type": "Technical", "area": "Scale", "requirement": "Ingestion keeps up with peak traffic", "acceptance": "A peak-hour replay ingests with no dropped traces", "criterion": "SC-6", "priority": "Should", "origin": "Proposed", "owner": "Joint", "target": "{W4 end}", "status": "Not started", "evidence": "", "docs": {"label": "Public API", "url": "https://langfuse.com/docs/api-and-data-platform/features/public-api"}, "notes": "", "updated": "{today}"}
+  ],
+  "log": [
+    {"id": "L-04", "date": "{today}", "type": "Open item", "entry": "Name your decision maker and confirm the readout date", "owner": "{customer lead}", "due": "{W1 end}", "state": "Open"},
+    {"id": "L-03", "date": "{today}", "type": "Open item", "entry": "Confirm priority use cases, test environment, and start date", "owner": "{customer lead}", "due": "{W1 start}", "state": "Open"},
+    {"id": "L-02", "date": "{today}", "type": "Open item", "entry": "Name the failure modes and business metric that matter most, for SC-3 and the value targets", "owner": "{customer lead}", "due": "{W1 end}", "state": "Open"},
+    {"id": "L-01", "date": "{today}", "type": "Open item", "entry": "Confirm or drop the proposed criteria and every Proposed row", "owner": "{customer lead}", "due": "{W1 end}", "state": "Open"}
+  ],
+  "changelog": [
+    {"date": "{today}", "text": "v1: Shared for review."}
+  ],
+  "internal": {
+    "note": "Never rendered. The skill fills this with the intake answers, sources, review flags, and per-criterion confidence.",
+    "intake": {"criteria": "", "deployment": "", "using_langfuse": "", "decision": "", "posture": "", "lang_basis": ""},
+    "sources": [],
+    "flags": [],
+    "confidence": {}
+  }
+}

@@ -27,7 +27,7 @@ This is an **internal deliverable** (sidekick → SA). Follow `@sa-persona.md` �
    - Action items with owners
    - Anything that sounded like a concern or objection
 
-3. **Do NOT invoke `/clickhouse-best-practices` or `/researching-documentation`** — This is extraction, not analysis. Technical analysis happens in a follow-up skill.
+3. **Do NOT invoke `/clickhouse-best-practices` or `/researching-clickhouse-docs`** — This is extraction, not analysis. Technical analysis happens in a follow-up skill.
 
 4. **Write output** — Save to `/customers/$ARGUMENTS/YYYY-MM-DD-call-analysis.md` using today's date.
 

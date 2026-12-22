@@ -18,7 +18,14 @@ This is an **internal deliverable**. Follow `@sa-persona.md` — internal voice.
 
 ### Step 1: Extract Data from Langfuse
 
-Run the data extraction script to pull the past week's activity:
+One-time setup, if `templates/langfuse-connect.sh --check` does not print `Ready`:
+
+```bash
+cp templates/langfuse.env.example langfuse.env   # then fill in your own keys
+templates/langfuse-connect.sh --check
+```
+
+Run the data extraction to pull the past week's activity:
 
 ```bash
 templates/weekly-insights-extract.sh \
@@ -26,7 +33,18 @@ templates/weekly-insights-extract.sh \
     --output-dir insights
 ```
 
-If the script fails (missing env vars, Langfuse unreachable), fall back to reading the Langfuse state file at `~/.claude/state/langfuse_state.json` and the recent transcript `.jsonl` files in `~/.claude/projects/` to reconstruct activity manually.
+Useful overrides: `--region us|eu|jp|hipaa`, `--env-file <path>`, `--user-id <id>`
+(when several people write to one project), `--tag ""` (instrumentation that does
+not tag `claude-code`), `--dry-run` (print the requests, send nothing).
+
+The script exits with the Langfuse CLI's own codes: 2 usage, 3 configuration
+(credentials missing), 4 network, 5 HTTP (401 means wrong key pair or wrong
+region), 6 local file. On 3 or 5, fix the connection with
+`templates/langfuse-connect.sh --check` rather than working around it.
+
+If the script still fails, fall back to reading the Langfuse state file at
+`~/.claude/state/langfuse_state.json` and the recent transcript `.jsonl` files in `~/.claude/projects/` to
+reconstruct activity manually.
 
 ### Step 2: Read the Extracted Data
 
@@ -57,6 +75,7 @@ Write the report to `insights/YYYY-MM-DD-weekly-insights.md` using today's date.
 - **{N} sessions** across **{M} customers/projects**
 - **{top_customer}** was the heaviest engagement ({turns} turns)
 - **{top_skill}** was the most-used skill ({count}x)
+- **{N} model calls**, {tokens} tokens, ${cost} (from the `models` block; omit if the extract shows zero)
 - {one_sentence_headline — e.g., "Heavy week on query optimization, lighter on new assessments"}
 
 ---

@@ -26,7 +26,7 @@ This is a **customer-facing deliverable**. Follow `@sa-persona.md` — deliverab
    - Query anti-patterns (`query-*` rules)
    - Partitioning (`schema-partition-*` rules)
 
-3. **Optionally invoke `/researching-documentation`** — Only if the query involves features that need version verification (e.g., `QUALIFY`, `INTERPOLATE`, newer aggregate functions, settings).
+3. **Invoke `/researching-clickhouse-docs`** — Only if the query involves features that need version verification (e.g., `QUALIFY`, `INTERPOLATE`, newer aggregate functions, settings).
 
 4. **Produce the review** — Write to `/customers/$ARGUMENTS/YYYY-MM-DD-query-review.md` using today's date.
 
@@ -149,3 +149,12 @@ If the review reveals structural issues that need deeper analysis, recommend inv
 - [ ] SQL examples are copy-paste ready (not fragments)
 - [ ] Version requirements noted for version-dependent recommendations
 - [ ] "Needs Full Benchmark?" section has clear yes/no with reasoning
+- [ ] Docs research invoked for feature-dependent recommendations
+- [ ] Tradeoffs noted for each optimization (gain vs. cost)
+- [ ] Confidence levels assigned per Quick Win
+
+## Review Before Sending
+
+- [ ] SA has reviewed all optimization recommendations
+- [ ] Confidence levels accurate
+- [ ] Scale implications considered for customer's data volume

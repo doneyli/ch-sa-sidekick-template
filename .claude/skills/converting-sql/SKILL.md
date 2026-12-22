@@ -28,7 +28,9 @@ This is a **customer-facing deliverable**. Follow `@sa-persona.md` — deliverab
    - Type mapping (`schema-types-*` rules)
    - Partition strategy (`schema-partition-*` rules)
 
-4. **Produce the conversion package** — Two outputs:
+4. **Invoke `/researching-clickhouse-docs`** (Tier 1 quick lookup) — For any ClickHouse-specific function used in the conversion that is not basic SQL standard (e.g., `arrayJoin`, `JSONExtract*`, `DateTime64` timezone handling). Verify function signatures and behavioral notes.
+
+5. **Produce the conversion package** — Two outputs:
    - `YYYY-MM-DD-sql-conversion.md` — README with mapping tables and notes
    - `clickhouse-queries/` subfolder — One converted `.sql` file per source query
 
@@ -183,3 +185,12 @@ Write each converted query to `/customers/$ARGUMENTS/clickhouse-queries/`:
 - [ ] Known incompatibilities are explicitly listed
 - [ ] Lookup/reference tables identified and DDL provided
 - [ ] Performance notes document ClickHouse-specific optimizations applied
+- [ ] ClickHouse-specific functions verified against docs
+- [ ] Confidence levels noted for workarounds in Known Incompatibilities
+
+## Review Before Sending
+
+- [ ] SA has reviewed all converted queries and can explain each transformation
+- [ ] Confidence levels accurate for workarounds
+- [ ] Zone B/C content flagged if conversion involves undocumented behavior
+- [ ] Documentation gaps noted and verified

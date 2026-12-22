@@ -31,6 +31,10 @@ This is a **customer-facing deliverable**. Follow `@sa-persona.md` — deliverab
 
 Invoke `/clickhouse-best-practices` with the customer's core optimization question to ensure all applicable rules are cited in recommendations.
 
+### Step 2b: Verify Feature Claims
+
+Invoke `/researching-clickhouse-docs` (Tier 1 quick lookup) for any ClickHouse feature referenced in recommendations (e.g., query cache behavior, max_threads impact, projection selection). Verify that baseline behavioral claims are documented.
+
 ### Step 3: Compute Key Metrics
 
 From the benchmark data, compute:
@@ -129,6 +133,8 @@ Use the HTML template at `/templates/benchmark-assessment-email.html` as the str
 
 **[Topic 2]** — [What wasn't tested and why it might matter.]
 
+**Scale Considerations**: [Note whether recommendations hold at projected data growth]
+
 ---
 
 ## Objects Deployed on Your Service
@@ -171,4 +177,11 @@ DROP DICTIONARY IF EXISTS ...;
 - [ ] HTML renders correctly in browser (check inline CSS, no broken tags)
 - [ ] Voice matches `@sa-persona.md` deliverable voice
 - [ ] Best practices rules cited where applicable
+- [ ] Feature behavior verified against docs
+- [ ] Scale implications noted in Considerations section
 - [ ] File headers follow `customer-file-header.md` template
+
+## Review Before Sending
+
+- [ ] SA has reviewed all tier recommendations
+- [ ] Confidence basis noted for each recommendation

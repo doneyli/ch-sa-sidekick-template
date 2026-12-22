@@ -11,6 +11,10 @@ Generate a concise Slack response for: **$ARGUMENTS**
 
 ## Instructions
 
+0. **If the response involves a technical recommendation** (not just logistics/scheduling):
+   - Invoke `/clickhouse-best-practices` FIRST to check applicable rules
+   - Invoke `/researching-clickhouse-docs` (Tier 1 quick lookup) to corroborate and fill gaps
+   - If either returns documentation gaps, flag them in the response
 1. If a full assessment exists, summarize key points
 2. Keep response under 500 words (ideal: 200-300)
 3. Lead with the answer/recommendation
@@ -32,9 +36,15 @@ Hey [Name]!
 
 [1-2 sentence TL;DR — the answer, not the preamble]
 
+**Confidence:** [High/Medium/Low] - [basis: rule name, doc URL, or "general knowledge"]
+
 **Why it happens**: [Root cause in plain terms, ClickHouse jargon is fine]
 
 **The fix**: [What to do, with context on why]
+
+**Tradeoff**: [If design decision: what you gain vs. what you give up]
+
+**Alternative**: [If relevant: brief note on when you'd choose differently]
 
 ```sql
 -- Copy-paste ready, not fragments
@@ -63,9 +73,24 @@ Happy to dig deeper / Let me know if you want to hop on a call.
 ## Slack-Specific Structure
 
 - Keep response under 500 words (ideal: 200-300)
-- Lead with TL;DR — the answer, not the preamble
+- Lead with TL;DR, the answer, not the preamble
 - Include copy-paste SQL when relevant
 - End with clear next steps or engagement offer
+
+## Slack Formatting Rules (Hard Requirements)
+
+Slack's mrkdwn parser does NOT render Markdown tables. Pasting `| col1 | col2 |` syntax shows up as literal pipe characters and breaks readability. Always convert comparative or tabular data to bullets.
+
+- **Never use Markdown tables** (`|---|---|` syntax). Always use bullets instead.
+- **Comparative data**: format as `- key: value A vs value B (N% difference / Nx speedup)` on one bullet per row.
+- **Multi-column tables**: collapse to bullets with inline key/value pairs. Example: `- limit=100: default 6.4s vs fields="core" 750ms (8.5x speedup)` instead of a three-column table.
+- **Code blocks render fine** in Slack and should be used for SQL, Python, JSON, and shell commands.
+- **Bullet lists render fine** with `-` or `•`. Indent with two spaces for nesting.
+- **Bold** (`*text*` in mrkdwn, but `**text**` Markdown auto-converts on paste) and inline code (backticks) render correctly.
+- **Markdown links** `[text](url)` auto-convert to Slack's `<url|text>` format on paste in most clients, so they're safe to use in drafts.
+- **Em dashes**: do not use. Use regular dashes, colons, or reword.
+
+When the source material (a research output, an assessment) is in table form, convert before pasting. Do NOT leave tables in the response draft.
 
 ## Common Patterns
 
@@ -113,3 +138,15 @@ In the meantime, the general guidance is [brief answer with caveat].
 - [ ] Clear next steps provided
 - [ ] Version requirements noted if applicable
 - [ ] Voice matches `@sa-persona.md` deliverable voice
+- [ ] Technical claims verified against best-practices rules or docs
+- [ ] Confidence level stated for technical recommendations
+- [ ] Tradeoffs noted if response involves a design choice
+- [ ] **No Markdown tables** in the response body (Slack doesn't render them on paste). Comparative data lives in bullets.
+- [ ] No em dashes
+
+## Review Before Sending
+
+- [ ] SA has reviewed all technical claims and can explain each from memory
+- [ ] Confidence levels accurate (not inflated)
+- [ ] Any Zone B/C content flagged for extra review
+- [ ] Verified response renders cleanly when pasted into Slack (no broken tables, no em dashes, links convert correctly)

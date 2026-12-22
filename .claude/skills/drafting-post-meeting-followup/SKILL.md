@@ -121,7 +121,7 @@ Apply the `analyzing-call-transcript` methodology:
 1. **MCP connectivity check** (mandatory) - Test with `mcp__clickhouse-docs__search_clickhouse_knowledge_sources` query `"ClickHouse MergeTree"`.
    - If it fails: warn the user per standard protocol. Do NOT silently fall back to web search.
 
-2. **For each topic**, apply the `researching-documentation` methodology:
+2. **For each topic**, apply the `researching-clickhouse-docs` methodology:
    - Decompose into sub-questions
    - Execute parallel MCP searches
    - Collect official doc URLs and key findings
@@ -131,6 +131,8 @@ Apply the `analyzing-call-transcript` methodology:
    | Topic | URL | Brief Description |
    |-------|-----|-------------------|
    | {topic} | {url} | {one-line summary} |
+
+4. **Tag confidence levels** on any technical recommendations in the follow-up email. Use High/Medium/Low based on whether the recommendation is backed by official docs, general knowledge, or requires further validation.
 
 ---
 
@@ -286,8 +288,8 @@ These integrations enable full automation. The skill works with degraded functio
 
 | Integration | Purpose | How to Enable |
 |-------------|---------|---------------|
-| **Google Calendar MCP** | Auto-discover meetings and attendees | Add `gcal.mcp.claude.com` via `claude mcp add` |
-| **Gmail MCP** | Send follow-up email directly | Add `gmail.mcp.claude.com` via `claude mcp add` |
+| **Google Calendar MCP** | Auto-discover meetings and attendees | Add `gcal.mcp.claude.com` via `claude mcp add` (Claude Code) or `codex mcp add --url` (Codex) |
+| **Gmail MCP** | Send follow-up email directly | Add `gmail.mcp.claude.com` via `claude mcp add` (Claude Code) or `codex mcp add --url` (Codex) |
 | **Google Workspace CLI** | Read Gemini notes from Drive | Install from `github.com/googleworkspace/cli`, authenticate with OAuth |
 | **Notion MCP** | Read meeting notes from Notion | Already configured |
 | **ClickHouse Docs MCP** | Research documentation links | Already configured |
@@ -307,4 +309,6 @@ These integrations enable full automation. The skill works with degraded functio
 - [ ] Voice matches `@sa-persona.md` deliverable voice (email channel)
 - [ ] Sign-off present ("Best,\nDoneyli")
 - [ ] All three artifacts saved to customer folder
+- [ ] Confidence levels tagged on technical recommendations
+- [ ] Sources cited for technical claims in the email
 - [ ] User reviewed and approved email before sending

@@ -1,0 +1,1130 @@
+{
+  "meta": {
+    "date": "2026-11-20",
+    "reviewed": false,
+    "title": "Langfuse Foundations",
+    "subtitle": "The AI Engineering Loop, from the Langfuse Academy",
+    "presenter": "Doneyli De Jesus · AI Engineering Leader, Langfuse\u00a0by\u00a0ClickHouse",
+    "source": "https://langfuse.com/academy"
+  },
+  "stages": {
+    "trace": "Trace",
+    "monitor": "Monitor",
+    "datasets": "Build datasets",
+    "experiment": "Experiment",
+    "evaluate": "Evaluate"
+  },
+  "stageTiles": {
+    "trace": {
+      "half": "Online",
+      "tags": "traces, sessions, agents, prompts"
+    },
+    "monitor": {
+      "half": "Online",
+      "tags": "dashboards, LLM-as-judge, feedback"
+    },
+    "datasets": {
+      "half": "Offline",
+      "tags": "datasets, features-as-tests"
+    },
+    "experiment": {
+      "half": "Offline",
+      "tags": "prompts, models, code variants"
+    },
+    "evaluate": {
+      "half": "Offline",
+      "tags": "judges, custom evals, annotation"
+    }
+  },
+  "loopReturns": [
+    {
+      "from": "monitor",
+      "to": "trace",
+      "label": "Iterate"
+    },
+    {
+      "from": "evaluate",
+      "to": "experiment",
+      "label": "Iterate"
+    },
+    {
+      "from": "evaluate",
+      "to": "trace",
+      "label": "Deploy"
+    }
+  ],
+  "slides": [
+    {
+      "id": "title",
+      "tier": "core",
+      "minutes": 0.5,
+      "layout": "title",
+      "notes": [
+        "Set the frame: this is the shared vocabulary the rest of the engagement builds on.",
+        "Everything here comes from the Langfuse Academy. Each slide links its module for anyone who wants the full version."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy",
+        "url": "https://langfuse.com/academy"
+      }
+    },
+    {
+      "id": "why",
+      "tier": "core",
+      "minutes": 1.5,
+      "layout": "contrast",
+      "eyebrow": "Why this matters",
+      "title": "AI apps don't behave like traditional software",
+      "left": {
+        "label": "Traditional software",
+        "text": "Same input, same path, same output. Unit tests give you confidence."
+      },
+      "right": {
+        "label": "AI applications",
+        "text": "Same input, many possible paths, a different output each time."
+      },
+      "bottom": "Quality, cost, and latency pull against each other, so every change is a tradeoff.",
+      "notes": [
+        "Outputs are probabilistic and agents take emergent paths, so a unit test suite can't cover the space.",
+        "What replaces it is a systematic way to observe, learn, and improve through experiments. That system is the loop on the next slide.",
+        "The Academy is written for AI and software engineers, product managers, and technical and business leaders. Everyone in the room is in scope."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy",
+        "url": "https://langfuse.com/academy"
+      }
+    },
+    {
+      "id": "loop",
+      "tier": "core",
+      "minutes": 2,
+      "layout": "loop",
+      "stage": "all",
+      "eyebrow": "The model",
+      "title": "The AI Engineering Loop",
+      "steps": [
+        {
+          "stage": "trace",
+          "text": "Record what the system did"
+        },
+        {
+          "stage": "monitor",
+          "text": "Surface what needs attention"
+        },
+        {
+          "stage": "datasets",
+          "text": "Turn scenarios into test cases"
+        },
+        {
+          "stage": "experiment",
+          "text": "Change one thing, then compare"
+        },
+        {
+          "stage": "evaluate",
+          "text": "Decide if it's good enough to ship"
+        }
+      ],
+      "notes": [
+        "This is the agenda. Every later slide carries a small copy of this loop with the current step lit.",
+        "Online half: Trace and Monitor, visibility into what the system does in the real world.",
+        "Offline half: Build datasets, Experiment, Evaluate. Improving the system without degrading what already works.",
+        "Each half also has a smaller loop of its own. In production you can fix what monitoring surfaces directly when the cause is obvious. In development you iterate on experiments until evaluation shows a change is good enough to ship.",
+        "Once a change ships, the updated system produces new traces and the loop starts again."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/ai-engineering-loop",
+        "url": "https://langfuse.com/academy/ai-engineering-loop"
+      }
+    },
+    {
+      "id": "start",
+      "tier": "core",
+      "minutes": 1.5,
+      "layout": "split",
+      "stage": "all",
+      "eyebrow": "The model",
+      "title": "Most teams start with tracing or with datasets",
+      "cards": [
+        {
+          "label": "Already live",
+          "head": "Start with tracing",
+          "text": "Everything else runs on traces: evaluations score them and datasets are built from them.",
+          "stage": "trace"
+        },
+        {
+          "label": "Pre-launch or high quality bar",
+          "head": "Start with datasets",
+          "text": "Scope the cases the system must handle and build confidence before it ships.",
+          "stage": "datasets"
+        }
+      ],
+      "bottom": "Where is your team on the loop today?",
+      "notes": [
+        "Nobody needs all five steps on day one. The value is cumulative: each step adds signal and confidence.",
+        "Tracing first fits an app that has been live for months and needs to be understood step by step.",
+        "Datasets first fits teams whose own customers, often in regulated industries, require a quality bar before launch. Add tracing to those early runs as well.",
+        "Use the question on the slide to find out where the room is. It tells you which sections to spend time on.",
+        "For regulated teams, the workshop Evals for High-Stakes AI Agents runs the full loop on a banking assistant: tracing with PII masking, offline evals, and a CI gate on a candidate prompt label. Source: langfuse.com/guides/videos/evals-for-high-stakes-ai-agents"
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/ai-engineering-loop",
+        "url": "https://langfuse.com/academy/ai-engineering-loop#you-dont-have-to-close-the-full-loop-on-day-one"
+      }
+    },
+    {
+      "id": "trace-anatomy",
+      "tier": "core",
+      "minutes": 2.5,
+      "layout": "tree",
+      "stage": "trace",
+      "eyebrow": "Trace",
+      "title": "A trace records every step of one request",
+      "root": {
+        "type": "trace",
+        "name": "draft-support-reply",
+        "dur": 3.1
+      },
+      "children": [
+        {
+          "type": "retriever",
+          "name": "find-similar-tickets",
+          "dur": 0.5
+        },
+        {
+          "type": "retriever",
+          "name": "search-help-articles",
+          "dur": 0.4
+        },
+        {
+          "type": "tool",
+          "name": "fetch-account-details",
+          "dur": 0.3
+        },
+        {
+          "type": "generation",
+          "name": "draft-reply",
+          "dur": 1.9,
+          "meta": "gpt-4.1 · 1.4k tokens · $0.01"
+        }
+      ],
+      "types": [
+        [
+          "generation",
+          "A call to a language model"
+        ],
+        [
+          "retriever",
+          "Fetches context from a source"
+        ],
+        [
+          "tool",
+          "An agent calls a tool or function"
+        ],
+        [
+          "span",
+          "Any other step"
+        ]
+      ],
+      "caption": "Cost, latency, and tokens are recorded per observation and roll up to the trace.",
+      "notes": [
+        "An observation is one step: input, output, start and end time, and metadata. Observations nest, so the tree mirrors how the application executed.",
+        "Types make a 20-observation trace scannable: you can spot the LLM calls at a glance and filter on them.",
+        "Set inputs and outputs that make sense for each step. That is what makes a trace readable later.",
+        "Where to start: instrument one important request path end to end, then read a handful of real traces to check the structure is useful for debugging.",
+        "The example is a trace from the Academy's support chatbot example. Bars show each observation's duration."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/tracing",
+        "url": "https://langfuse.com/academy/tracing#anatomy-of-a-trace"
+      }
+    },
+    {
+      "id": "sessions",
+      "tier": "core",
+      "minutes": 2,
+      "layout": "sessions",
+      "stage": "trace",
+      "eyebrow": "Trace",
+      "title": "One trace per invocation, one session per conversation",
+      "trees": [
+        {
+          "label": "Customer support chatbot",
+          "lines": [
+            "Session: conversation_8f2a",
+            "├─ Trace: \"Why was I charged twice?\"",
+            "├─ Trace: \"Can you refund the duplicate?\"",
+            "└─ Trace: \"When will I see it?\""
+          ]
+        },
+        {
+          "label": "PR review agent",
+          "lines": [
+            "Session: PR #1234",
+            "├─ Trace: review run on commit a3f9b",
+            "├─ Trace: review run on commit c7d2e",
+            "└─ Trace: review run on commit 8b1f0"
+          ]
+        }
+      ],
+      "bottom": "Cut too small and a trace loses the story. Cut too large and failures get buried.",
+      "notes": [
+        "Rule of thumb from the Academy: one trace is one invocation of your system, usually one API call or one agent execution. A session groups traces.",
+        "Chatbot: each turn is a trace, so one reply can be evaluated in isolation, and the session shows the whole conversation.",
+        "PR review agent: each review run is one trace. Splitting a run into several traces would scatter the context the review comments depend on."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/tracing",
+        "url": "https://langfuse.com/academy/tracing#traces-vs-sessions"
+      }
+    },
+    {
+      "id": "metrics-signals",
+      "tier": "core",
+      "minutes": 1.5,
+      "layout": "split",
+      "stage": "monitor",
+      "eyebrow": "Monitor",
+      "title": "Monitoring tracks performance over time and finds the traces worth reading",
+      "cards": [
+        {
+          "label": "Track aggregate metrics",
+          "head": "Are we getting better or worse?",
+          "text": "Cost, latency, quality scores, and signal rates on dashboards, with alerts on spikes.",
+          "visual": "sparkline"
+        },
+        {
+          "label": "Investigate traces",
+          "head": "Which traces should I open?",
+          "text": "Errors, low quality scores, and negative user signals point to them.",
+          "visual": "flag"
+        }
+      ],
+      "bottom": "Standard fields come with tracing. Scores hold the rest: added by hand, by evaluators, or through the API.",
+      "notes": [
+        "Monitoring turns a stream of traces into an understanding of the system.",
+        "Three things to watch: operational metrics (cost, latency, token usage, error rates), quality scores against criteria you define, and user feedback signals.",
+        "Standard fields arrive with instrumentation: latency, token usage and cost, model, and errors, plus the metadata, tags, users, and sessions you set when tracing.",
+        "Scores hold everything else. They are added manually in the UI or an annotation queue, by evaluators that score production data, or through the API or SDK when the application captures something, which is how most user signals are recorded.",
+        "Where to start: read traces manually first. Useful monitoring needs you to know what you're looking for."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/monitoring",
+        "url": "https://langfuse.com/academy/monitoring#what-you-do-with-it"
+      }
+    },
+    {
+      "id": "signals",
+      "tier": "core",
+      "minutes": 2,
+      "layout": "cards",
+      "stage": "monitor",
+      "eyebrow": "Monitor",
+      "title": "Users tell you about quality in four ways",
+      "cards": [
+        {
+          "head": "Explicit rating",
+          "text": "The user knowingly grades the output. Unambiguous and rare.",
+          "example": "Thumbs down"
+        },
+        {
+          "head": "Behavioral",
+          "text": "Actions taken on the output. High coverage.",
+          "example": "User regenerates the response"
+        },
+        {
+          "head": "Conversation",
+          "text": "The next message shows what they thought.",
+          "example": "\"No, I meant the March invoice\""
+        },
+        {
+          "head": "Outcome",
+          "text": "What the environment did with the output. The strongest kind.",
+          "example": "Ticket reopens within days"
+        }
+      ],
+      "bottom": "A signal is the user's verdict at the moment of use.",
+      "notes": [
+        "Signals are a cheap, scalable way to get quality judgments on production traffic, next to expert annotation (human time) or LLM judges (model cost).",
+        "They also surface behavior you didn't anticipate, which evaluators designed up front can't do.",
+        "Outcome signals are grounded in the environment rather than in an opinion. They are also the hardest to wire up.",
+        "Separate steering from correction: 'play something calmer' is normal use, 'I said calmer' is a failure.",
+        "Conversation signals live in free text, so detecting them takes a model. A decision model can check a message for several of them in one call, cheaply enough to cover all production traffic."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/monitoring/capturing-signals",
+        "url": "https://langfuse.com/academy/monitoring/capturing-signals#four-kinds"
+      }
+    },
+    {
+      "id": "reading-signals",
+      "tier": "extend",
+      "minutes": 3,
+      "layout": "groups",
+      "stage": "monitor",
+      "eyebrow": "Monitor",
+      "title": "Read negatives one by one and positives as a trend",
+      "groups": [
+        {
+          "head": "Negative",
+          "text": "Close to a confirmed bad experience. Open each trace."
+        },
+        {
+          "head": "Positive",
+          "text": "Shows acceptance, not necessarily quality. Watch the trend."
+        },
+        {
+          "head": "Unlabeled",
+          "text": "Missing data. Don't act on it."
+        }
+      ],
+      "chipsLabel": "Who labels is not random",
+      "chips": [
+        "Self-selection",
+        "Survivorship",
+        "Exposure",
+        "Cohorts"
+      ],
+      "bottom": "Optimize for the signal closest to what the product is for.",
+      "notes": [
+        "Self-selection: people rate what they feel strongly about. Survivorship: you only hear from users who stayed long enough to act. Exposure: users react only to what the interface shows them. Cohorts: signal rates vary by user group, language, and time of day with no change in quality.",
+        "Academy examples on picking the target: YouTube ranked recommendations by clicks and got clickbait, then ranked by expected watch time. A reward signal built from ChatGPT thumbs data made a model sycophantic while offline evals looked fine.",
+        "Signals complement goal metrics. They don't replace them."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/monitoring/capturing-signals",
+        "url": "https://langfuse.com/academy/monitoring/capturing-signals#how-to-interpret-signals"
+      }
+    },
+    {
+      "id": "error-analysis",
+      "tier": "core",
+      "minutes": 2.5,
+      "layout": "steps",
+      "stage": "monitor",
+      "eyebrow": "Monitor",
+      "title": "Error analysis turns trace reading into a failure taxonomy",
+      "steps": [
+        [
+          "Gather",
+          "A sample of real traces"
+        ],
+        [
+          "Open coding",
+          "Note the first thing that went wrong"
+        ],
+        [
+          "Cluster",
+          "Name the failure categories"
+        ],
+        [
+          "Label and measure",
+          "Compute a failure rate per category"
+        ],
+        [
+          "Decide and act",
+          "Fix it, evaluate it, or keep watching"
+        ]
+      ],
+      "bottom": "You walk away with your app's own failure categories, ranked by how often they happen.",
+      "notes": [
+        "Failures are domain-specific: the wrong document section, a missed follow-up, the wrong tool. Generic evaluator libraries miss most of them.",
+        "The method comes from qualitative research: read first, name what's broken in your own words, let categories emerge. An LLM can draft the taxonomy from your notes; you refine it.",
+        "It sorts fix-once bugs from recurring patterns that need an evaluator, so you don't build evaluators for problems a prompt change solves.",
+        "When to run it: before designing evaluators, after a prompt rewrite, model swap, or new feature, when monitoring surfaces a pattern, and as a recurring practice.",
+        "Bootstrap with two scores, a free-text note and a pass/fail. Read 30 to 50 traces, cluster the notes, then create one boolean score per category.",
+        "Traces with negative user signals are a good place to start the sample."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/monitoring/error-analysis",
+        "url": "https://langfuse.com/academy/monitoring/error-analysis"
+      }
+    },
+    {
+      "id": "dataset-item",
+      "tier": "core",
+      "minutes": 2,
+      "layout": "item",
+      "stage": "datasets",
+      "eyebrow": "Build datasets",
+      "title": "A dataset item is an input plus what the evaluator needs",
+      "fields": [
+        [
+          "input",
+          "Required",
+          "What the task needs"
+        ],
+        [
+          "expectedOutput",
+          "Optional",
+          "What good looks like"
+        ],
+        [
+          "metadata",
+          "Optional",
+          "Context for scoring and slicing results"
+        ]
+      ],
+      "json": "{\n  \"input\": {\n    \"message\": \"I was charged twice for invoice 4831.\",\n    \"channel\": \"support_chat\"\n  },\n  \"expectedOutput\": {\n    \"route\": \"billing_support\",\n    \"must_not\": [\"promise_refund_without_review\"]\n  },\n  \"metadata\": {\n    \"scenario_type\": \"billing\",\n    \"difficulty\": \"medium\",\n    \"dataset_role\": \"regression\"\n  }\n}",
+      "patternsLabel": "Expected output can be",
+      "patterns": [
+        "An exact match",
+        "A reference answer",
+        "A list of criteria",
+        "Nothing (reference-free)"
+      ],
+      "notes": [
+        "A dataset is a set of test cases you run the application against on every change. Each run is an experiment.",
+        "Exact match: a label like billing_inquiry. Reference answer: a gold response to compare against. Criteria: 'must mention the refund policy'. Nothing: tone, safety, or format checks need only the input.",
+        "Expected output is JSON, so one item can carry several kinds of reference data for several evaluators.",
+        "The example row is adapted from the Academy's support-routing dataset."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/datasets",
+        "url": "https://langfuse.com/academy/datasets#the-dataset-item"
+      }
+    },
+    {
+      "id": "good-dataset",
+      "tier": "extend",
+      "minutes": 3,
+      "layout": "criteria-table",
+      "stage": "datasets",
+      "eyebrow": "Build datasets",
+      "title": "A good dataset mirrors production, with a clear scope and size",
+      "criteria": [
+        [
+          "Mirrors production",
+          "Passing it gives you confidence to deploy"
+        ],
+        [
+          "Clear scope",
+          "End to end, or one step such as retrieval"
+        ],
+        [
+          "Right size",
+          "Small enough to run as often as you need"
+        ]
+      ],
+      "table": {
+        "header": [
+          "Purpose",
+          "Typical size"
+        ],
+        "rows": [
+          [
+            "Explore a single issue",
+            "~10 items"
+          ],
+          [
+            "Test model capability boundaries",
+            "~10 hard, unsolved items"
+          ],
+          [
+            "CI checks on larger changes",
+            "100 to 1,000 items"
+          ],
+          [
+            "Guardrail penetration testing",
+            "Large and growing"
+          ]
+        ]
+      },
+      "notes": [
+        "Granular datasets are faster, cheaper, and easier to reason about. End-to-end datasets catch issues that only show when steps interact. Most apps end up with several datasets.",
+        "Where rows come from, in order: production traces you want to improve, hand-written cases for requirements and edge cases, then synthetic examples once you know which dimensions need coverage."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/datasets",
+        "url": "https://langfuse.com/academy/datasets#what-makes-a-good-dataset"
+      }
+    },
+    {
+      "id": "first-dataset",
+      "tier": "extend",
+      "minutes": 4,
+      "layout": "steps-rules",
+      "stage": "datasets",
+      "eyebrow": "Build datasets",
+      "title": "Start with 15 to 30 rows and expand after the first run",
+      "steps": [
+        "Set the goal",
+        "Inspect sources",
+        "Choose the input mix",
+        "Pick the evaluation style",
+        "Fix the schema",
+        "Draft",
+        "Run, then expand"
+      ],
+      "rulesLabel": "Golden rules",
+      "rules": [
+        "Notes go in metadata, not in expected output",
+        "One evaluation style per dataset",
+        "Production traces are seeds, not ground truth",
+        "Handle PII before it enters the dataset"
+      ],
+      "notes": [
+        "A minimally complete dataset runs through the application, covers the most important input slices, and has an evaluator or review rubric.",
+        "Start with one release question, for example: can we ship a prompt change without breaking support routing?",
+        "Input mix: scenario type, difficulty or risk, and the row's role (typical, known regression, observed failure, synthetic gap-fill). Make the mix deliberate and record it in metadata.",
+        "Choose the evaluation style before writing expected outputs. If you can't name the evaluator yet, label manually in an annotation queue first.",
+        "After the first run: add rows for missing scenarios, edit ambiguous rows, archive stale ones."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/datasets/designing-great-datasets",
+        "url": "https://langfuse.com/academy/datasets/designing-great-datasets"
+      }
+    },
+    {
+      "id": "experiment",
+      "tier": "core",
+      "minutes": 2,
+      "layout": "equation",
+      "stage": "experiment",
+      "eyebrow": "Experiment",
+      "title": "An experiment changes one variable against a fixed baseline",
+      "terms": [
+        "Baseline",
+        "Dataset",
+        "Variable"
+      ],
+      "result": "Compare outputs",
+      "chipsLabel": "Variables you can change",
+      "chips": [
+        "Model",
+        "Prompt",
+        "Context",
+        "Tool access",
+        "Agent architecture"
+      ],
+      "bottom": "Start qualitative: 20 to 30 examples, traces side by side. Add an evaluator once you know what better looks like.",
+      "notes": [
+        "Baseline: the current production system, held fixed. Dataset: the same inputs across experiments, so results compare over time. Variable: the thing you change. Comparing the outputs is the actual work.",
+        "Variables interact, and some changes need several at once. Agent architecture is the biggest bet and the hardest to isolate.",
+        "Before a prompt experiment, ask whether it's a specification problem (an ambiguous or incomplete prompt you just fix) or a generalization problem (the model applies clear instructions inconsistently). The second is worth measuring.",
+        "Scores then make the comparison concrete: win rates, where the wins concentrate, and the cost and latency tradeoff. Quality, price, and speed rarely move together.",
+        "To use experiments to bring an agent's cost down, see the next slide."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/experiments",
+        "url": "https://langfuse.com/academy/experiments"
+      }
+    },
+    {
+      "id": "agent-cost",
+      "tier": "extend",
+      "minutes": 4,
+      "layout": "steps-rules",
+      "stage": "experiment",
+      "eyebrow": "Experiment",
+      "title": "Cut agent cost with experiments, once quality is measured",
+      "steps": [
+        "Cheaper model or less effort",
+        "Fewer LLM calls per task",
+        "Cache the input",
+        "Prune the context",
+        "Compact older history",
+        "Delegate to sub-agents"
+      ],
+      "rulesLabel": "Before you start",
+      "rules": [
+        "Output quality is where you want it",
+        "Offline evals define what good means",
+        "Start large, then cut and re-evaluate",
+        "Track cost per task: p50, p95, max"
+      ],
+      "notes": [
+        "The prerequisites: you're happy with output quality, and you have offline evals that say what good means. Every cut takes something away from the agent, so you need a way to see whether quality moved. That's why you start from a larger, more expensive model.",
+        "It's the loop applied to cost: track production cost, try one improvement, run it against representative scenarios, evaluate, then ship or discard. The page draws this as its own version of the loop, with 'deploy cost improvement' on the return line.",
+        "Levers, roughly in the order the page suggests. A cheaper model, or the same model with less reasoning effort, since reasoning tokens bill as output. Fewer LLM calls per task through a better harness, usually the quickest win. Caching, which costs nothing in quality: static content first, no timestamps or request IDs in the prefix, no tool or model changes mid-session. Pruning, such as loading full tool definitions only when the agent decides to use a tool. Compaction of older turns or tool results.",
+        "Sub-agents cut cost when the delegated work is verbose and the parent only needs a summary, or when a cheaper model can do it. They add cost when the sub-agent needs the parent's whole context.",
+        "Monitor per task, not per call: p50, p95, and max cost per task, cost per conversation and its growth per turn, cache hit rate, steps and tool calls per task, and eval spend next to production spend. Cost can rise with nobody touching the agent, for example after a model update changes the tokenizer.",
+        "The appendix covers trace structure: log each LLM call and tool call in the loop as its own observation, with the full tool output and retries as separate observations, so you can see where the context grew."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/experiments/cost-optimization",
+        "url": "https://langfuse.com/academy/experiments/cost-optimization"
+      }
+    },
+    {
+      "id": "eval-methods",
+      "tier": "core",
+      "minutes": 2,
+      "layout": "methods",
+      "stage": "evaluate",
+      "eyebrow": "Evaluate",
+      "title": "Evaluation starts manual, then adds code checks and model‑based evaluators",
+      "cards": [
+        {
+          "head": "Manual review",
+          "good": "Builds intuition, and the human labels that later validate judges",
+          "limit": "Costs expert time"
+        },
+        {
+          "head": "Code evaluators",
+          "good": "Valid JSON, required keywords, length limits, valid SQL",
+          "limit": "Can't judge meaning"
+        },
+        {
+          "head": "LLM-as-a-judge",
+          "good": "Relevance, tone, whether a summary captures the source",
+          "limit": "Needs calibration against human labels"
+        }
+      ],
+      "bottom": "Mature setups use all three. Decision models can cost less than LLM judges when you only need a verdict.",
+      "notes": [
+        "The usual path: review outputs manually, name the specific failure modes, then automate the ones you need to check repeatedly. Teams that skip manual review often end up measuring things that don't matter.",
+        "Code evaluators are fast, cheap, and give the same verdict every time. In Langfuse they are authored in the UI in Python or TypeScript and run on observations or experiments.",
+        "LLM judges don't have an expert's context and can share blind spots with the application's model, especially in the same model family. A judge calibrated against human labels and backed by code checks is reliable.",
+        "Model-based evaluation comes in two kinds. An LLM-as-a-judge writes out its reasoning. A decision model answers typed questions instead: yes or no, one option from a list you define, or a level on a rubric, each with probabilities. It is often cheaper and faster, you get no reasoning back, and like a judge it needs validating against your own labels.",
+        "In the product, per the Langfuse docs: a decision-model evaluator asks Choice, Score, or Yes / no questions about an observation, up to 50 in one call. It runs on incoming observations through rules, on past observations through batch evaluation, and on experiments. A Yes / no answer is stored as a probability between 0 and 1, so you choose the threshold. Source: langfuse.com/docs/evaluation/evaluation-methods/decision-models",
+        "Manual review never goes away: continuous expert review catches new failure modes and keeps automated evaluators calibrated."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/evaluate",
+        "url": "https://langfuse.com/academy/evaluate#three-kinds-of-evaluation"
+      }
+    },
+    {
+      "id": "ref-online",
+      "tier": "core",
+      "minutes": 1.5,
+      "layout": "matrix",
+      "stage": "evaluate",
+      "eyebrow": "Evaluate",
+      "title": "Only reference-free evaluators can score live traffic",
+      "cols": [
+        "Code evaluator",
+        "Model-based or manual"
+      ],
+      "rows": [
+        "Reference-based",
+        "Reference-free"
+      ],
+      "cells": [
+        [
+          "Exact string match",
+          "Does the response explain this specific policy correctly?"
+        ],
+        [
+          "Valid JSON structure",
+          "Tone of voice, language detection"
+        ]
+      ],
+      "side": [
+        {
+          "head": "Offline",
+          "text": "Runs on experiments. The score compares versions."
+        },
+        {
+          "head": "Online",
+          "text": "Runs on production. The score shows the trend."
+        }
+      ],
+      "notes": [
+        "Reference-based evaluators compare against a stored expected output. Reference-free evaluators judge the output on its own.",
+        "Production traffic has no expected output, which is why only reference-free checks run online. The same metric can run in both places.",
+        "In the product, per the Langfuse docs: LLM-as-a-judge and decision-model evaluators run on observations or on experiments. Trace-level evaluators are deprecated in v4. On Langfuse Cloud the docs date the cutover at 2026-11-16, after which they stop producing results; on self-hosted v4 they stop once it runs in events_only mode. Set up online evaluators at the observation level. Sources: langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge and langfuse.com/docs/evaluation/evaluation-methods/decision-models"
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/evaluate",
+        "url": "https://langfuse.com/academy/evaluate#reference-based-vs-reference-free"
+      }
+    },
+    {
+      "id": "choosing",
+      "tier": "core",
+      "minutes": 2,
+      "layout": "roles",
+      "stage": "evaluate",
+      "eyebrow": "Evaluate",
+      "title": "Keep the fewest metrics that each tie to a decision",
+      "roles": [
+        {
+          "head": "Goal metrics",
+          "text": "Is quality improving on what we're building for?"
+        },
+        {
+          "head": "Guardrails",
+          "text": "Did we break something that must never break?"
+        },
+        {
+          "head": "Operational metrics",
+          "text": "What does it cost, and what volume does it handle?"
+        }
+      ],
+      "filtersLabel": "Before adding a metric, ask",
+      "filters": [
+        "Would one prompt change fix it for good?",
+        "What decision changes when it moves?",
+        "Is it worth what it costs to run?"
+      ],
+      "notes": [
+        "Write evaluators for failures you've observed, not imaginary ones. Error analysis is the default source.",
+        "Guardrails are the exception: compliance, safety, and format contracts get an evaluator from day one, even if they've never broken. Operational metrics come from tracing for free.",
+        "Likely one-time fixes: invalid JSON, wrong date format, markdown on a plain-text channel. Generalization problems worth a metric: grounding in retrieved context, retrieving the right context, answering the actual request, picking the right tool.",
+        "Tie every metric to an action: block the deploy, roll back the prompt, open an investigation. Conversation length fails this test because it rises both when users are engaged and when they're stuck.",
+        "Retire metrics that sit at 100% for months, except guardrails. Re-validate judges against fresh human labels, since tuning against a metric eventually overfits to it."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/evaluate/choosing-what-to-evaluate",
+        "url": "https://langfuse.com/academy/evaluate/choosing-what-to-evaluate"
+      }
+    },
+    {
+      "id": "trust",
+      "tier": "extend",
+      "minutes": 5,
+      "layout": "rules-anatomy",
+      "stage": "evaluate",
+      "eyebrow": "Evaluate",
+      "title": "Trustworthy evaluators are narrow, binary, and calibrated",
+      "rules": [
+        [
+          "Prefer deterministic",
+          "If state or a stored expected output settles it, use code"
+        ],
+        [
+          "One evaluator per failure mode",
+          "A combined score doesn't tell you what to fix"
+        ],
+        [
+          "Grade the outcome, not the claim",
+          "Check the refunds table, not the transcript"
+        ],
+        [
+          "Binary over a 1 to 5 scale",
+          "Pass or fail can be verified"
+        ]
+      ],
+      "anatomyLabel": "A judge prompt in five parts",
+      "anatomy": [
+        "Context on the app and domain",
+        "One precise criterion, and what to ignore",
+        "A few labeled examples (optional)",
+        "Reasoning first, verdict last",
+        "A way out: \"unknown\""
+      ],
+      "bottom": "Label 10 to 20 real cases first, then calibrate the judge against them, class by class.",
+      "notes": [
+        "A single judge rating accuracy, tone, and completeness on a 1 to 10 scale is what the Academy calls a God Evaluator. Narrow judges are also easier to get to agree with you.",
+        "Grade the outcome: an agent can say 'your refund has been processed' when no refund exists. A check on the refunds table catches every case.",
+        "Scale points don't get applied consistently: nobody can say what separates a 6 from a 7, and models have favorite numbers. For several mutually exclusive outcomes, use one categorical evaluator.",
+        "The bar for a judge prompt: a new colleague could read it and reach your verdicts.",
+        "Check each class separately: if failures are 10% of cases, a judge that always says pass agrees with you 90% of the time and tells you nothing.",
+        "Decision model or judge: pick a decision model when the possible answers are known up front and the verdict is all you need, for a dashboard, an alert, or a filter. Pick an LLM-as-a-judge when you need to read why a case failed, or when the criterion takes several reasoning steps."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/evaluate/writing-evaluators",
+        "url": "https://langfuse.com/academy/evaluate/writing-evaluators"
+      }
+    },
+    {
+      "id": "close",
+      "tier": "core",
+      "minutes": 1,
+      "layout": "loop-close",
+      "stage": "all",
+      "eyebrow": "The model",
+      "title": "Every shipped change starts the loop again",
+      "points": [
+        "Ship the change.",
+        "New traces and signals show whether production matches what you tested.",
+        "What production surfaces becomes the next dataset items."
+      ],
+      "notes": [
+        "Reference-free evaluators, user signals, and other production-safe checks move onto live traffic to confirm quality after deployment.",
+        "If production matches, keep scaling with confidence. If it doesn't, capture those cases as dataset items and run the next round of experiments."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/evaluate",
+        "url": "https://langfuse.com/academy/evaluate#what-comes-next"
+      }
+    },
+    {
+      "id": "example-support",
+      "tier": "extend",
+      "minutes": 8,
+      "layout": "table",
+      "stage": "all",
+      "eyebrow": "Worked example",
+      "title": "A high-risk support bot earns customer access in three phases",
+      "table": {
+        "header": [
+          "Phase",
+          "What's live",
+          "Signals and evaluators",
+          "Gate to the next phase"
+        ],
+        "rows": [
+          [
+            "1. Offline",
+            "Nothing yet. Datasets come from resolved tickets",
+            "`resolution_match` judge, `links_valid` code check, manual review",
+            "Drafts the support team wants to use"
+          ],
+          [
+            "2. Internal",
+            "The bot drafts, the team edits and sends",
+            "`edit_type` on every draft, thumbs on drafts",
+            "Drafts go out mostly unedited"
+          ],
+          [
+            "3. Customer-facing",
+            "The bot answers customers",
+            "`handoff_requested`, `session_outcome`, `ticket_reopened`, plus `data_leak` and `out_of_scope_help` guardrails",
+            "None. Improve continuously"
+          ]
+        ]
+      },
+      "notes": [
+        "A bad answer damages trust in support as a whole, so the rollout earns confidence one phase at a time.",
+        "Phase 1 needs no synthetic data: years of resolved tickets become datasets grouped by behavior (how-to questions, account changes, troubleshooting).",
+        "Phase 2: the difference between the draft and the sent reply is an outcome signal, the most reliable kind. One loop iteration: a spike of corrected drafts in troubleshooting traced to a stale help-article index. Refresh it, rerun the dataset, done. That's a one-time fix, so no new evaluator.",
+        "Phase 3: nobody edits replies anymore, so conversation and outcome signals take over. Reopened tickets arrive days later and are written back to the session by ID. The two guardrails exist from day one even though neither has fired.",
+        "The write-up uses decision models where the answers are known up front and the check runs on every trace: edit_type, handoff_requested, and question_repeated. resolution_match and data_leak stay LLM judges because the team needs to read the reasoning, and session_outcome because it reads the whole conversation.",
+        "In the product, per the Langfuse docs: LLM-as-a-judge targets observations or experiments, not sessions. Session-level scores such as session_outcome come from annotation queues or the API and SDK. Sources: langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge and langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk",
+        "The workshop Continuously Improving Agents walks through this loop on a live support agent: tracing, conversation signals, and online evaluators. Source: langfuse.com/guides/videos/continuously-improving-agents"
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/examples/customer-support-chatbot",
+        "url": "https://langfuse.com/academy/examples/customer-support-chatbot"
+      }
+    },
+    {
+      "id": "example-dj",
+      "tier": "extend",
+      "minutes": 6,
+      "layout": "now-later",
+      "stage": "all",
+      "eyebrow": "Worked example",
+      "title": "A low-risk DJ feature ships first and learns from listeners",
+      "columns": [
+        {
+          "head": "Now: trace and monitor",
+          "items": [
+            "`track_skipped` and `track_liked` from the player",
+            "`dj_replaced`: DJ off, music still playing",
+            "`message_type` judge: steering versus correction"
+          ]
+        },
+        {
+          "head": "Later: structured testing",
+          "items": [
+            "A step-level dataset for `select-tracks`",
+            "A/B tests for the commentary's tone of voice"
+          ]
+        }
+      ],
+      "bottom": "Skip rate alone is a bad target. A DJ that's never skipped plays safe favorites on repeat.",
+      "notes": [
+        "Two facts drive the setup: a bad output costs a skipped song, and there's no history to learn from. So go live early and learn from listener behavior.",
+        "Two trace types form a session: plan-next-set and handle-dj-request.",
+        "A skip is a weak negative: it says as much about mood as about the DJ. Signals only cover tracks the DJ plays, so genres it never tries stay unlabeled.",
+        "End-to-end offline testing is hard because taste differs per user, so the dataset targets one step, with good and bad directions instead of exact tracks.",
+        "Pair skip rate with a signal closer to the product's purpose, such as time listened per session or how often the DJ stays on."
+      ],
+      "footer": {
+        "label": "langfuse.com/academy/examples/music-streaming-dj",
+        "url": "https://langfuse.com/academy/examples/music-streaming-dj"
+      }
+    },
+    {
+      "id": "demo",
+      "tier": "extend",
+      "minutes": 10,
+      "layout": "demo",
+      "stage": "all",
+      "eyebrow": "Live demo",
+      "title": "The loop in the Langfuse demo project",
+      "items": [
+        [
+          "A trace tree",
+          "Trace",
+          "trace-anatomy"
+        ],
+        [
+          "A session",
+          "Trace",
+          "sessions"
+        ],
+        [
+          "Scores on traces",
+          "Monitor",
+          "signals"
+        ],
+        [
+          "A dataset",
+          "Build datasets",
+          "dataset-item"
+        ],
+        [
+          "An experiment comparison",
+          "Experiment",
+          "experiment"
+        ],
+        [
+          "An evaluator",
+          "Evaluate",
+          "ref-online"
+        ]
+      ],
+      "link": {
+        "label": "langfuse.com/docs/demo",
+        "url": "https://langfuse.com/docs/demo"
+      },
+      "notes": [
+        "Walk the demo project in the order of the slides. Open it before the session and confirm the views you plan to show."
+      ],
+      "footer": {
+        "label": "langfuse.com/docs/demo",
+        "url": "https://langfuse.com/docs/demo"
+      }
+    },
+    {
+      "id": "glossary",
+      "tier": "core",
+      "minutes": 0.5,
+      "layout": "glossary",
+      "eyebrow": "Reference",
+      "title": "Vocabulary",
+      "terms": [
+        [
+          "Trace",
+          "A record of one request through your system"
+        ],
+        [
+          "Observation",
+          "One step inside a trace, with input and output"
+        ],
+        [
+          "Generation, retriever, tool, span",
+          "Observation types: LLM call, context fetch, tool call, other"
+        ],
+        [
+          "Session",
+          "A group of traces, such as one conversation"
+        ],
+        [
+          "Score",
+          "A judgment attached to a trace, observation, or session"
+        ],
+        [
+          "Signal",
+          "What a user does or says that shows how they perceived the output"
+        ],
+        [
+          "Error analysis",
+          "Reading traces to find and rank failure modes"
+        ],
+        [
+          "Open coding",
+          "Free-text notes on what went wrong, before any categories"
+        ],
+        [
+          "Failure taxonomy",
+          "Your app's named failure categories, with rates"
+        ],
+        [
+          "Dataset item",
+          "One test case: input, expected output, metadata"
+        ],
+        [
+          "Expected output",
+          "The reference an evaluator compares against"
+        ],
+        [
+          "Experiment",
+          "A dataset run through one version of your system"
+        ],
+        [
+          "Baseline",
+          "The current system that changes are measured against"
+        ],
+        [
+          "Code evaluator",
+          "A deterministic check written in Python or TypeScript"
+        ],
+        [
+          "LLM-as-a-judge",
+          "A model that scores an output and explains its verdict"
+        ],
+        [
+          "Decision model",
+          "A model that answers typed questions, such as yes or no"
+        ],
+        [
+          "Reference-based, reference-free",
+          "Needs an expected output, or judges the output alone"
+        ],
+        [
+          "Online, offline evaluation",
+          "Scoring live traffic, or scoring experiments"
+        ],
+        [
+          "Goal metric, guardrail, operational",
+          "Push it up, never break it, keep an eye on it"
+        ],
+        [
+          "Judge calibration",
+          "Checking a judge's verdicts against human labels"
+        ]
+      ],
+      "notes": [
+        "This slide is for the leave-behind. Point to it and move on.",
+        "The full Langfuse glossary has 62 terms: langfuse.com/docs/glossary"
+      ],
+      "footer": {
+        "label": "langfuse.com/docs/glossary",
+        "url": "https://langfuse.com/docs/glossary"
+      }
+    },
+    {
+      "id": "next",
+      "tier": "core",
+      "minutes": 0.5,
+      "layout": "links",
+      "eyebrow": "Next steps",
+      "title": "Go deeper",
+      "links": [
+        [
+          "Langfuse Academy",
+          "The full course, also available in Japanese",
+          "https://langfuse.com/academy"
+        ],
+        [
+          "Error analysis cookbook",
+          "Sample traces, build an annotation queue, compute failure rates",
+          "https://langfuse.com/guides/cookbook/error-analysis-llm-applications"
+        ],
+        [
+          "Continuously Improving Agents",
+          "Workshop: trace, monitor, and evaluate a support agent",
+          "https://langfuse.com/guides/videos/continuously-improving-agents"
+        ],
+        [
+          "Judge calibration guide",
+          "Check a judge against your own labels",
+          "https://langfuse.com/guides/llm-as-a-judge-calibration-skill"
+        ],
+        [
+          "Langfuse demo project",
+          "Explore a live project",
+          "https://langfuse.com/docs/demo"
+        ],
+        [
+          "Langfuse Agent Skill",
+          "Run these workflows with a coding agent",
+          "https://langfuse.com/docs/api-and-data-platform/features/agent-skill"
+        ]
+      ],
+      "notes": [
+        "Several Academy pages include prompts you can paste into a coding agent with the Langfuse Agent Skill, for example to run error analysis or design user signals on your own application.",
+        "The Academy also keeps an AI engineering library of outside reading on prompting, agents, LLMOps, and evaluation: langfuse.com/academy/library"
+      ],
+      "footer": {
+        "label": "langfuse.com/academy",
+        "url": "https://langfuse.com/academy"
+      }
+    }
+  ]
+}

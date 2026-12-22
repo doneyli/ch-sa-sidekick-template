@@ -5,9 +5,10 @@ warnings.filterwarnings("ignore", message=".*urllib3.*OpenSSL.*")
 import requests
 
 # ClickHouse Query API endpoint configuration
-SERVICE_ID = "45f06a88-e235-4461-8d9f-b6fa39fe4722"
-API_KEY_ID = "LBCbzi9N465Kv4gHoqKu"
-API_KEY_SECRET = "4b1dxpKT6NdxJHWpr4ps0GTu9kI7B5Xgehc2ifYr81"
+# Configure these placeholders with your own query endpoint credentials.
+SERVICE_ID = "YOUR_SERVICE_ID"
+API_KEY_ID = "YOUR_API_KEY_ID"
+API_KEY_SECRET = "YOUR_API_KEY_SECRET"
 
 ENDPOINT_URL = f"https://queries.clickhouse.cloud/service/{SERVICE_ID}/run"
 

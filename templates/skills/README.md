@@ -33,7 +33,7 @@ For full functionality, configure these MCP servers:
 
 | MCP Server | Used By | How to Enable |
 |------------|---------|---------------|
-| **ClickHouse Docs** | `researching-documentation`, `drafting-technical-assessment`, `reviewing-architecture` | `claude mcp add clickhouse-docs` |
+| **ClickHouse Docs** | `researching-clickhouse-docs`, `drafting-technical-assessment`, `reviewing-architecture` | `claude mcp add clickhouse-docs` |
 | **Slack** | `analyzing-slack-thread`, `drafting-slack-response` | Add via Claude Code MCP settings |
 | **Notion** | `drafting-post-meeting-followup`, meeting notes | Add via Claude Code MCP settings |
 | **Google Calendar** | `drafting-post-meeting-followup` | `claude mcp add gcal` |

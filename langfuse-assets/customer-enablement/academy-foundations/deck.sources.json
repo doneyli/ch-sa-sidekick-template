@@ -1,0 +1,408 @@
+{
+  "about": [
+    "Where each visible slide field comes from in the Langfuse Academy. Checked by scripts/academy_sync.py pins.",
+    "A pin ties one or more fields of a slide to a passage quoted word for word from a tracked upstream file.",
+    "Field paths are read from the slide object in deck.json: title, cards[0].text, table.rows[2]. A path covers everything under it.",
+    "A field with no Academy source is listed under own, with the reason.",
+    "Quotes are matched at the commit in academy.lock.json, ignoring line breaks and runs of spaces."
+  ],
+  "deck": {
+    "pins": [
+      {"fields": ["stages.trace", "stageTiles.trace"], "file": "components/academy/LoopDiagram.tsx", "quote": "label: \"Online\", title: \"Trace\", meta: [\"traces\", \"sessions\", \"agents\", \"prompts\"],"},
+      {"fields": ["stages.monitor", "stageTiles.monitor"], "file": "components/academy/LoopDiagram.tsx", "quote": "label: \"Online\", title: \"Monitor\", meta: [\"dashboards\", \"LLM-as-judge\", \"feedback\"],"},
+      {"fields": ["stages.datasets", "stageTiles.datasets"], "file": "components/academy/LoopDiagram.tsx", "quote": "label: \"Offline\", title: \"Build\\ndatasets\", meta: [\"datasets\", \"features-as-tests\"],"},
+      {"fields": ["stages.experiment", "stageTiles.experiment"], "file": "components/academy/LoopDiagram.tsx", "quote": "label: \"Offline\", title: \"Experiment\", meta: [\"prompts\", \"models\", \"code variants\"],"},
+      {"fields": ["stages.evaluate", "stageTiles.evaluate"], "file": "components/academy/LoopDiagram.tsx", "quote": "label: \"Offline\", title: \"Evaluate\", meta: [\"judges\", \"custom evals\", \"annotation\"],"},
+      {"fields": ["stageTiles.trace.tags", "stageTiles.monitor.tags", "stageTiles.datasets.tags", "stageTiles.experiment.tags", "stageTiles.evaluate.tags"], "file": "components/academy/LoopDiagram.tsx", "quote": "{station.meta.join(\", \")}"},
+      {"fields": ["loopReturns[0]"], "file": "components/academy/LoopDiagram.tsx", "quote": "d: \"M 319 240 L 319 282 L 110 282 L 110 240\", label: \"Iterate\","},
+      {"fields": ["loopReturns[1]"], "file": "components/academy/LoopDiagram.tsx", "quote": "d: \"M 970 240 L 970 282 L 761 282 L 761 240\", label: \"Iterate\","},
+      {"fields": ["loopReturns[2]"], "file": "components/academy/LoopDiagram.tsx", "quote": "d: \"M 994 240 L 994 316 L 86 316 L 86 240\", label: \"Deploy\","}
+    ],
+    "own": {
+      "meta.title": "The deck's name.",
+      "meta.subtitle": "The deck's subtitle. It names the Academy as the source.",
+      "meta.presenter": "The presenter line. Set per build with --presenter."
+    }
+  },
+  "slides": {
+    "why": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/index.mdx", "quote": "Building AI applications and agents is very different from traditional software."},
+        {"fields": ["left"], "file": "content/academy/tracing.mdx", "quote": "Traditional software is largely deterministic, executions follow a pre-defined format."},
+        {"fields": ["left"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "You cannot unit-test your way to confidence."},
+        {"fields": ["right"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "a key differentiator is the probabilistic nature of LLM outputs and the sheer number of paths a system can take."},
+        {"fields": ["bottom"], "file": "content/academy/index.mdx", "quote": "teams need to reason about quality, cost, latency, and the tradeoffs between them."}
+      ]
+    },
+    "loop": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "# The AI Engineering Loop"},
+        {"fields": ["steps[0]"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "Tracing is the raw record of what your system actually did."},
+        {"fields": ["steps[1]"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "Track how the system behaves over time and surface the traces that deserve attention."},
+        {"fields": ["steps[2]"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "Turn real scenarios surfaced through monitoring and expected scenarios you design during development into repeatable test cases."},
+        {"fields": ["steps[3]"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "compare each change against a stable baseline or other experimental setups."},
+        {"fields": ["steps[4]"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "Decide whether results are good enough to ship using manual review, code evaluator checks, decision models, or LLM-as-a-judge."}
+      ]
+    },
+    "start": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "Many teams start with tracing or by building early datasets."},
+        {"fields": ["cards[0]"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "### Start with tracing"},
+        {"fields": ["cards[0]"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "Everything else in the loop runs on traces: evaluations score your real production traces, and datasets are built from them."},
+        {"fields": ["cards[0]"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "Let's assume your starting point is an application that has been running live for some months."},
+        {"fields": ["cards[1]"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "### Start with building datasets"},
+        {"fields": ["cards[1]"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "Some teams prefer to start with building datasets to scope the surface area they expect their system to deal with."},
+        {"fields": ["cards[1]"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "you want to gain confidence in the quality before shipping to production. Your customers might even require this because they are in regulated environments with high quality bars."}
+      ],
+      "own": {
+        "bottom": "A question for the room, not a claim."
+      }
+    },
+    "trace-anatomy": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/tracing.mdx", "quote": "A trace is a structured record of what your application did for a single request: which steps it took, what data it saw, what it produced."},
+        {"fields": ["types[0]"], "file": "content/academy/tracing.mdx", "quote": "| A call to a language model | `generation` |"},
+        {"fields": ["types[1]"], "file": "content/academy/tracing.mdx", "quote": "| A step that fetches information from an external source | `retriever` |"},
+        {"fields": ["types[2]"], "file": "content/academy/tracing.mdx", "quote": "| An invocation of a tool or function by an agent | `tool` |"},
+        {"fields": ["types[3]"], "file": "content/academy/tracing.mdx", "quote": "| General processes | `span` |"},
+        {"fields": ["caption"], "file": "content/academy/tracing.mdx", "quote": "These are recorded per observation and aggregated at the trace level."},
+        {"fields": ["root"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "kind: \"trace\", name: \"draft-support-reply\", chips: [\"dataset item: account-changes\"], duration: \"3.1s\","},
+        {"fields": ["children[0]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "kind: \"retriever\", name: \"find-similar-tickets\", duration: \"0.5s\","},
+        {"fields": ["children[1]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "kind: \"retriever\", name: \"search-help-articles\", duration: \"0.4s\","},
+        {"fields": ["children[2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "kind: \"tool\", name: \"fetch-account-details\", duration: \"0.3s\","},
+        {"fields": ["children[3]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "kind: \"gen\", name: \"draft-reply\", chips: [\"gpt-4.1\", \"1.4k tok\", \"$0.01\"], duration: \"1.9s\","}
+      ]
+    },
+    "sessions": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/tracing.mdx", "quote": "**one trace corresponds to one invocation of your system**, typically one API call or one agent execution. A session then groups multiple traces together, for example all the turns in a multi-turn conversation."},
+        {"fields": ["trees[0].label", "trees[1].label"], "file": "content/academy/tracing.mdx", "quote": "<Tabs items={[\"Customer support chatbot\", \"PR review agent\"]}>"},
+        {"fields": ["trees[0].lines"], "file": "content/academy/tracing.mdx", "quote": "Session: conversation_8f2a ├── Trace: \"Why was I charged twice this month?\" ├── Trace: \"Can you refund the duplicate?\" └── Trace: \"Thanks, when will I see it?\""},
+        {"fields": ["trees[1].lines"], "file": "content/academy/tracing.mdx", "quote": "Session: PR #1234 ├── Trace: review run on commit a3f9b ├── Trace: review run on commit c7d2e └── Trace: review run on commit 8b1f0"},
+        {"fields": ["bottom"], "file": "content/academy/tracing.mdx", "quote": "cut too small and a trace loses the cohesion to tell a story; cut too large and individual failures get buried inside an unreadable trace."}
+      ]
+    },
+    "metrics-signals": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/monitoring/index.mdx", "quote": "use it in two ways, to track how your system performs over time and to find the specific traces worth investigating."},
+        {"fields": ["cards[0]"], "file": "content/academy/monitoring/index.mdx", "quote": "### Track aggregate metrics [#aggregate-metrics]"},
+        {"fields": ["cards[0]"], "file": "content/academy/monitoring/index.mdx", "quote": "Aggregates tell you whether things are getting better or worse. Chart cost, latency, quality scores, and signal rates on [dashboards](/docs/metrics/features/custom-dashboards)"},
+        {"fields": ["cards[0]"], "file": "content/academy/monitoring/index.mdx", "quote": "Set [alerts](/docs/observability/features/alerts) on the metrics where a spike needs attention right away"},
+        {"fields": ["cards[1]"], "file": "content/academy/monitoring/index.mdx", "quote": "### Investigate traces with error analysis [#investigate-traces]"},
+        {"fields": ["cards[1]"], "file": "content/academy/monitoring/index.mdx", "quote": "Errors, low quality scores, and negative user signals help you find interesting traces to look at"},
+        {"fields": ["bottom"], "file": "content/academy/monitoring/index.mdx", "quote": "**Standard fields** come with instrumentation"},
+        {"fields": ["bottom"], "file": "content/academy/monitoring/index.mdx", "quote": "**Scores** hold everything else. You attach them in three ways:"},
+        {"fields": ["bottom"], "file": "content/academy/monitoring/index.mdx", "quote": "- **Manually**, by reviewing traces"},
+        {"fields": ["bottom"], "file": "content/academy/monitoring/index.mdx", "quote": "- **With evaluators** that score production data automatically."},
+        {"fields": ["bottom"], "file": "content/academy/monitoring/index.mdx", "quote": "- **Via the [API or SDK](/docs/evaluation/evaluation-methods/scores-via-sdk)** when your application captures something"}
+      ]
+    },
+    "signals": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "We can divide user feedback signals into four kinds: explicit ratings, behavioral signals, conversation signals, and outcome signals."},
+        {"fields": ["cards[0].head", "cards[0].text"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "Explicit ratings are the only signals where the **user knowingly grades the output**, which makes them unambiguous, but also rare."},
+        {"fields": ["cards[0].example"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "| Thumbs up/down reactions |"},
+        {"fields": ["cards[1].head", "cards[1].text"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "Behavioral signals are **actions users take on the output**: accepting, copying, editing, regenerating, skipping, abandoning. They occur inside the normal workflow, so coverage is high"},
+        {"fields": ["cards[1].example"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "| User regenerates a response |"},
+        {"fields": ["cards[2].head", "cards[2].text"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "the **user's next message often tells you what they thought of the agent's output**"},
+        {"fields": ["cards[2].example"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "| User corrects the agent (\"no, I meant the March invoice\") |"},
+        {"fields": ["cards[3].head", "cards[3].text"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "Outcome signals tell you what the environment did with the output"},
+        {"fields": ["cards[3].text"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "**They are the strongest kind because they are grounded in the environment rather than in someone's opinion.**"},
+        {"fields": ["cards[3].example"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "| Support ticket stays closed, or reopens within days |"},
+        {"fields": ["bottom"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "**Signals measure perceived quality at the moment of use.**"}
+      ]
+    },
+    "reading-signals": {
+      "pins": [
+        {"fields": ["title", "groups[0]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "| Labeled negative | Look at each trace individually to debug and decide if something needs fixing. |"},
+        {"fields": ["title", "groups[1]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "| Labeled positive | Focus on the trend instead of single events. |"},
+        {"fields": ["groups[0]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "**A negative is close to a confirmed bad experience.**"},
+        {"fields": ["groups[0]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "Each trace with a negative user signal is worth opening"},
+        {"fields": ["groups[1]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "**A positive signal shows acceptance, but not necessarily quality.**"},
+        {"fields": ["groups[1]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "Read positives as a trend"},
+        {"fields": ["groups[2]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "| Unlabeled | Treat this as missing data (don't do anything with it based on this). |"},
+        {"fields": ["chipsLabel"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "### Who labels is not random [#biases]"},
+        {"fields": ["chips[0]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "**Self-selection.** People rate what they feel strongly about."},
+        {"fields": ["chips[1]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "**Survivorship.** All your signals are from users who stayed long enough to take the action you're tracking."},
+        {"fields": ["chips[2]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "**Exposure and interface.** Users react only to what the system shows, in the form it is shown."},
+        {"fields": ["chips[3]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "**Cohorts.** Signal rates vary across users, languages, and time of day without the quality of the output changing."},
+        {"fields": ["bottom"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "prefer signals closest to what the product is for."}
+      ]
+    },
+    "error-analysis": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "Error analysis is a structured way to do that reading."},
+        {"fields": ["title"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "The output is a failure taxonomy that fits your application, paired with failure rates that tell you which categories matter most."},
+        {"fields": ["steps[0]"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "1. **Gather traces.** Pull a representative sample from production traffic, a dataset, or experiment outputs."},
+        {"fields": ["steps[1]"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "2. **Open coding.** Read each trace and write a free-text note about the first thing that went wrong."},
+        {"fields": ["steps[2]"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "3. **Cluster.** Group similar observations into named failure categories."},
+        {"fields": ["steps[3]"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "4. **Label and measure.** Tag every trace in the sample against the taxonomy and compute failure rates per category"},
+        {"fields": ["steps[4]"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "5. **Decide and act.** For each category, choose between a prompt or code fix, an evaluator that catches it on future traces, or monitoring for now."},
+        {"fields": ["bottom"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "You walk away with a prioritized list of decisions tied to your actual data"},
+        {"fields": ["bottom"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "**A taxonomy specific to your app.**"}
+      ]
+    },
+    "dataset-item": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/datasets/index.mdx", "quote": "Generally, an item has three fields:"},
+        {"fields": ["title"], "file": "content/academy/datasets/index.mdx", "quote": "Whether you need an expected output, and what it looks like, depends on which type of evaluator you use."},
+        {"fields": ["fields[0]"], "file": "content/academy/datasets/index.mdx", "quote": "- **Input** (required)"},
+        {"fields": ["fields[0]"], "file": "content/academy/datasets/index.mdx", "quote": "| Input | Input needed for the task you're testing |"},
+        {"fields": ["fields[1]"], "file": "content/academy/datasets/index.mdx", "quote": "- **Expected output** (optional)"},
+        {"fields": ["fields[1]"], "file": "content/academy/datasets/index.mdx", "quote": "| Expected output | Defines what a correct or good response looks like |"},
+        {"fields": ["fields[2]"], "file": "content/academy/datasets/index.mdx", "quote": "- **Metadata** (optional)"},
+        {"fields": ["fields[2]"], "file": "content/academy/datasets/index.mdx", "quote": "| Metadata | Any additional context that's helpful when scoring the result, or to associate the dataset item with a use case |"},
+        {"fields": ["json"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "\"message\": \"I was charged twice for invoice 4831. Can someone fix this?\", \"channel\": \"support_chat\","},
+        {"fields": ["json"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "\"route\": \"billing_support\","},
+        {"fields": ["json"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "\"must_not\": [\"promise_refund_without_review\"]"},
+        {"fields": ["json"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "\"scenario_type\": \"billing\", \"difficulty\": \"medium\", \"dataset_role\": \"regression\","},
+        {"fields": ["patternsLabel"], "file": "content/academy/datasets/index.mdx", "quote": "### Common expected output patterns [#common-expected-output-patterns]"},
+        {"fields": ["patterns[0]"], "file": "content/academy/datasets/index.mdx", "quote": "**Exact match** The expected output is the literal correct answer."},
+        {"fields": ["patterns[1]"], "file": "content/academy/datasets/index.mdx", "quote": "**Reference answer** The expected output is a gold-standard response that shows what a good output looks like."},
+        {"fields": ["patterns[2]"], "file": "content/academy/datasets/index.mdx", "quote": "**Evaluation criteria** The expected output is a list of checks or requirements the output should satisfy."},
+        {"fields": ["patterns[3]"], "file": "content/academy/datasets/index.mdx", "quote": "**Nothing** Sometimes no expected output is required at all."},
+        {"fields": ["patterns[3]"], "file": "content/academy/datasets/index.mdx", "quote": "you will use a [reference-free evaluator](/academy/evaluate#reference-based-vs-reference-free)."}
+      ]
+    },
+    "good-dataset": {
+      "pins": [
+        {"fields": ["title", "criteria[0]"], "file": "content/academy/datasets/index.mdx", "quote": "**A good dataset mirrors what your system will encounter in production.** If passing the dataset gives you confidence before deploying, it's doing its job."},
+        {"fields": ["title", "criteria[1]"], "file": "content/academy/datasets/index.mdx", "quote": "**Clear in scope.** Each dataset should have a well-defined scope. That can be end-to-end if you treat internal steps as implementation details, or it can target an individual step like retrieval or summarization"},
+        {"fields": ["title", "criteria[2]"], "file": "content/academy/datasets/index.mdx", "quote": "**The right size for the workflow.** Some datasets are small and fast enough to run on every push as part of your CI/CD pipeline."},
+        {"fields": ["table.header"], "file": "content/academy/datasets/index.mdx", "quote": "| Purpose | Typical size |"},
+        {"fields": ["table.rows[0]"], "file": "content/academy/datasets/index.mdx", "quote": "| Exploring a single issue | ~10 items |"},
+        {"fields": ["table.rows[1]"], "file": "content/academy/datasets/index.mdx", "quote": "| Testing model capability boundaries | ~10 complex unsolved examples |"},
+        {"fields": ["table.rows[2]"], "file": "content/academy/datasets/index.mdx", "quote": "| CI checks on larger changes | 100–1000, covering production distribution |"},
+        {"fields": ["table.rows[3]"], "file": "content/academy/datasets/index.mdx", "quote": "| Guardrail penetration testing | Large and growing, add cases as they surface in production |"}
+      ]
+    },
+    "first-dataset": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "A good starting point is a minimally complete dataset: about 15-30 rows"},
+        {"fields": ["title"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "**Expand after the first run.**"},
+        {"fields": ["steps[0]"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "## 1. Start with the goal of the dataset"},
+        {"fields": ["steps[1]"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "## 2. Inspect available sources"},
+        {"fields": ["steps[2]"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "## 3. Choose the input distribution"},
+        {"fields": ["steps[3]"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "## 4. Decide how evaluation will work"},
+        {"fields": ["steps[4]"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "## 5. Design the item schema"},
+        {"fields": ["steps[5]"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "## 6. Draft a first version"},
+        {"fields": ["steps[6]"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "## 7. Run the first experiment and expand deliberately"},
+        {"fields": ["rulesLabel"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "<Summary>A set of Golden rules to check your dataset against</Summary>"},
+        {"fields": ["rules[0]"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "- Anything that is additional information, notes, comments belongs into metdata. Not into expected outputs."},
+        {"fields": ["rules[1]"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "- Do not mix eval styles, have every item in the same shape with the same eval target."},
+        {"fields": ["rules[2]"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "- Treat production traces as seeds, not ground truth."},
+        {"fields": ["rules[3]"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "- Handle PII and sensitive data before it enters the dataset."}
+      ]
+    },
+    "experiment": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/experiments/index.mdx", "quote": "Keep it fixed while you vary one thing."},
+        {"fields": ["title"], "file": "content/academy/experiments/index.mdx", "quote": "It often helps to change only one variable at a time."},
+        {"fields": ["terms[0]"], "file": "content/academy/experiments/index.mdx", "quote": "| **Baseline** | Your current production system"},
+        {"fields": ["terms[1]"], "file": "content/academy/experiments/index.mdx", "quote": "| **Dataset** | The inputs you run both conditions against."},
+        {"fields": ["terms[2]"], "file": "content/academy/experiments/index.mdx", "quote": "| **Variable** | The configuration you're changing"},
+        {"fields": ["result"], "file": "content/academy/experiments/index.mdx", "quote": "| **Outputs to compare** | What your system produces under each condition."},
+        {"fields": ["chipsLabel"], "file": "content/academy/experiments/index.mdx", "quote": "### Variables [#on-variables]"},
+        {"fields": ["chips[0]"], "file": "content/academy/experiments/index.mdx", "quote": "- **Model.** The AI model you are using."},
+        {"fields": ["chips[1]"], "file": "content/academy/experiments/index.mdx", "quote": "- **Prompt.** The most common lever."},
+        {"fields": ["chips[2]"], "file": "content/academy/experiments/index.mdx", "quote": "- **Context.** What information you include in the prompt"},
+        {"fields": ["chips[3]"], "file": "content/academy/experiments/index.mdx", "quote": "- **Tool access.** Adding or removing tools changes what paths your system can take."},
+        {"fields": ["chips[4]"], "file": "content/academy/experiments/index.mdx", "quote": "- **Agent architecture.** Single agent vs. multi-agent"},
+        {"fields": ["bottom"], "file": "content/academy/experiments/index.mdx", "quote": "Start qualitative: same input, both conditions, traces side by side."},
+        {"fields": ["bottom"], "file": "content/academy/experiments/index.mdx", "quote": "1. Get 20–30 real examples."},
+        {"fields": ["bottom"], "file": "content/academy/experiments/index.mdx", "quote": "4. Add an evaluator once you have intuition."}
+      ]
+    },
+    "agent-cost": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "There are 2 prerequisites for systematically optimizing cost of your agent:"},
+        {"fields": ["title"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "heavily focused on trying cost improvements and running offline experiments on it."},
+        {"fields": ["steps[0]"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "Try swapping for a cheaper model and monitor the output quality."},
+        {"fields": ["steps[0]"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "**Also try reducing the effort instead of swapping the model.**"},
+        {"fields": ["steps[1]"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "### Number of LLM calls per task"},
+        {"fields": ["steps[2]"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "**Caching input** is something you should try to do by default."},
+        {"fields": ["steps[3]"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "**Pruning context** is removing input tokens your agent likely"},
+        {"fields": ["steps[4]"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "Compaction summarizes older parts of your agent"},
+        {"fields": ["steps[5]"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "Delegating to sub-agents can reduce or increase cost, depending on the situation."},
+        {"fields": ["rulesLabel"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "## Are you in a position to start optimizing costs?"},
+        {"fields": ["rules[0]"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "- you are happy with the output quality of your agent"},
+        {"fields": ["rules[1]"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "- you have a clear set of criteria to judge the output quality, in the form of [offline evals](/academy/evaluate/writing-evaluators#online-or-offline)"},
+        {"fields": ["rules[2]"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "**This means you will start with a larger, more expensive model** so you can see what good looks like first."},
+        {"fields": ["rules[3]"], "file": "content/academy/experiments/cost-optimization.mdx", "quote": "| Cost per task, as p50, p95, and max |"}
+      ]
+    },
+    "eval-methods": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/evaluate/index.mdx", "quote": "Most of the time, you start by **manually reviewing outputs** to build intuition for what good and bad look like in your application."},
+        {"fields": ["title"], "file": "content/academy/evaluate/index.mdx", "quote": "There are three main ways to evaluate: manually, with code, or with a model. Model-based evaluation comes in two kinds: an LLM-as-a-judge, which writes out its reasoning, and a decision model, which answers typed questions."},
+        {"fields": ["cards[0].head"], "file": "content/academy/evaluate/index.mdx", "quote": "### Manual evaluation"},
+        {"fields": ["cards[0].good"], "file": "content/academy/evaluate/index.mdx", "quote": "reading outputs builds an understanding of what your application actually does, where it struggles, and what \"good\" looks like for your specific use case."},
+        {"fields": ["cards[0].good"], "file": "content/academy/evaluate/index.mdx", "quote": "Manual evaluation also produces human labels that serve as ground truth for validating automated evaluators later."},
+        {"fields": ["cards[0].limit"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "compared to other methods such as experts annotating traces (human time)"},
+        {"fields": ["cards[1].head"], "file": "content/academy/evaluate/index.mdx", "quote": "[Code evaluators](/docs/evaluation/evaluation-methods/code-evaluators) check properties that can be verified with deterministic logic."},
+        {"fields": ["cards[1].good"], "file": "content/academy/evaluate/index.mdx", "quote": "- The output is valid JSON or follows a required schema - The output contains (or does not contain) specific keywords or patterns - The output stays within a length limit - The generated SQL is syntactically valid"},
+        {"fields": ["cards[1].limit"], "file": "content/academy/evaluate/index.mdx", "quote": "Their limitation is that they cannot assess meaning."},
+        {"fields": ["cards[2].head"], "file": "content/academy/evaluate/index.mdx", "quote": "An [LLM-as-a-judge evaluator](/docs/evaluation/evaluation-methods/llm-as-a-judge) uses a language model to score outputs and explain its verdict."},
+        {"fields": ["cards[2].good"], "file": "content/academy/evaluate/index.mdx", "quote": "whether a response is relevant to the question, whether the tone matches the intended audience, whether a summary captures the key points of the source material"},
+        {"fields": ["cards[2].limit"], "file": "content/academy/evaluate/index.mdx", "quote": "They need [calibration](/guides/llm-as-a-judge-calibration-skill) against human preferences to verify they are measuring what you think they are measuring"},
+        {"fields": ["bottom"], "file": "content/academy/evaluate/index.mdx", "quote": "**Most mature evaluation setups use [all three evaluation methods](#three-kinds-of-evaluation).**"},
+        {"fields": ["bottom"], "file": "content/academy/evaluate/index.mdx", "quote": "A decision model is often cheaper and faster than an LLM judge."},
+        {"fields": ["bottom"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "- **Pick a [decision model](/docs/evaluation/evaluation-methods/decision-models)** when the possible answers are known up front and the verdict is all you need downstream"}
+      ]
+    },
+    "ref-online": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/evaluate/index.mdx", "quote": "The advantage of reference-free evaluators is that they can be applied to unseen production data, while reference-based evaluators always need a pre-defined reference response."},
+        {"fields": ["cols"], "file": "content/academy/evaluate/index.mdx", "quote": "| | Code evaluators | LLM-as-a-judge / decision model evaluators / manual |"},
+        {"fields": ["rows[0]", "cells[0]"], "file": "content/academy/evaluate/index.mdx", "quote": "| Reference-based | Exact string match check | \"Does the response correctly explain this specific policy?\" |"},
+        {"fields": ["rows[1]", "cells[1]"], "file": "content/academy/evaluate/index.mdx", "quote": "| Reference-free | Validate JSON structure | Tone-of-voice evaluation; language detection |"},
+        {"fields": ["side[0]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "- **Offline, on experiments.** You run a new version of your application on a dataset, and the evaluator measures your metric on the outputs. The score exists to compare: is the new version better than the current one?"},
+        {"fields": ["side[1]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "- **Online, on production traffic.** The evaluator scores live traces as they come in. There is no comparison here, the score exists to watch the trend over time."}
+      ]
+    },
+    "choosing": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/evaluate/choosing-what-to-evaluate.mdx", "quote": "**The fewer metrics you can keep without feeling like you're missing visibility, the better:**"},
+        {"fields": ["title"], "file": "content/academy/evaluate/choosing-what-to-evaluate.mdx", "quote": "### Tie every metric to a decision [#tie-every-metric-to-a-decision]"},
+        {"fields": ["roles[0]"], "file": "content/academy/evaluate/choosing-what-to-evaluate.mdx", "quote": "| **Goal metrics** | Is quality improving on the things we are building for? |"},
+        {"fields": ["roles[1]"], "file": "content/academy/evaluate/choosing-what-to-evaluate.mdx", "quote": "| **Guardrails** | Did we regress on something that must never break? |"},
+        {"fields": ["roles[2]"], "file": "content/academy/evaluate/choosing-what-to-evaluate.mdx", "quote": "| **Operational metrics** | What does it cost, and how many requests per hour? |"},
+        {"fields": ["filtersLabel"], "file": "content/academy/evaluate/choosing-what-to-evaluate.mdx", "quote": "## Which candidates deserve a metric? [#which-candidates-deserve-a-metric]"},
+        {"fields": ["filters[0]"], "file": "content/academy/evaluate/choosing-what-to-evaluate.mdx", "quote": "If a simple prompt change resolves a failure mode, just make the change and forget about it."},
+        {"fields": ["filters[1]"], "file": "content/academy/evaluate/choosing-what-to-evaluate.mdx", "quote": "For each metric candidate, determine what the action changes when the metric moves"},
+        {"fields": ["filters[2]"], "file": "content/academy/evaluate/choosing-what-to-evaluate.mdx", "quote": "If a metric is not that important and is expensive to track, it might be a good decision to scratch it."}
+      ]
+    },
+    "trust": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "How to write evaluators you can trust: verifiable checks where possible, a decision model or LLM judge where you need a model, one binary verdict per failure mode, and validation against your own labels."},
+        {"fields": ["rules[0]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "### Prefer deterministic evaluators where you can [#make-it-verifiable]"},
+        {"fields": ["rules[0]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "2. Check whether a state or a stored expected output can settle it. If yes, write a [code evaluator](/docs/evaluation/evaluation-methods/code-evaluators) and stop here."},
+        {"fields": ["rules[1]"], "file": "content/academy/evaluate/index.mdx", "quote": "Each quality you care about gets [its own evaluator](/academy/evaluate/writing-evaluators#one-evaluator-per-failure-mode)."},
+        {"fields": ["rules[1]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "The problem with this is that your resulting score does not tell you what to fix."},
+        {"fields": ["rules[2]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "**grade the outcome in the environment, not the claim in the transcript**"},
+        {"fields": ["rules[2]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "Instead, a check on the refunds table would catch every case."},
+        {"fields": ["rules[3]"], "file": "content/academy/evaluate/index.mdx", "quote": "prefer binary (pass/fail) scores over graded scales (1-5)."},
+        {"fields": ["rules[3]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "- a pass/fail verdict is easily verifiable."},
+        {"fields": ["anatomyLabel"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "You can divide a judge prompt into five parts:"},
+        {"fields": ["anatomy[0]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "1. **Context.** What the application does, and the domain knowledge needed to check the criterion."},
+        {"fields": ["anatomy[1]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "2. **A precise criterion, including what to ignore.**"},
+        {"fields": ["anatomy[2]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "3. **Labeled examples with their reasons (optional).**"},
+        {"fields": ["anatomy[3]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "4. **Reasoning first, verdict last.**"},
+        {"fields": ["anatomy[4]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "5. **Give the judge an explicit way out.** Let it answer \"unknown\" when information is missing instead of guessing."},
+        {"fields": ["bottom"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "Take 10 to 20 real cases of the failure mode you want to evaluate and label each one, with a short comment."},
+        {"fields": ["bottom"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "This is done by a process called [judge calibration](/guides/llm-as-a-judge-calibration-skill), and you can use your labeled examples from earlier to do this."},
+        {"fields": ["bottom"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "So check each class separately."}
+      ]
+    },
+    "close": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/ai-engineering-loop.mdx", "quote": "Once you ship a change, the cycle starts again."},
+        {"fields": ["points[0]"], "file": "content/academy/evaluate/index.mdx", "quote": "If the results are good enough, you can ship the change."},
+        {"fields": ["points[1]"], "file": "content/academy/evaluate/index.mdx", "quote": "the updated system produces new [traces](/academy/tracing), new [monitoring](/academy/monitoring) signals, and new opportunities to improve."},
+        {"fields": ["points[1]"], "file": "content/academy/evaluate/index.mdx", "quote": "can be applied to live traffic to confirm that quality in production matches what you saw before deployment."},
+        {"fields": ["points[2]"], "file": "content/academy/evaluate/index.mdx", "quote": "capture those cases in traces, turn them into [dataset](/academy/datasets) items, and run the next round of [experiments](/academy/experiments)."}
+      ]
+    },
+    "example-support": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/examples/index.mdx", "quote": "a high-risk, customer-facing agent rolled out in phases, from offline development on historical tickets to answering customers directly."},
+        {"fields": ["title"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "Instead, the rollout happens in three phases, each one earning the confidence for the next:"},
+        {"fields": ["table.header[0]", "table.header[1]", "table.header[3]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "| Phase | What's live | Gate to the next phase |"},
+        {"fields": ["table.rows[0][0]", "table.rows[0][1]", "table.rows[0][3]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "| 1. Offline | Nothing, the agent is in development | Drafts good enough that the support team wants to use them |"},
+        {"fields": ["table.rows[0][1]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "dataset: { note: \"from resolved tickets\" },"},
+        {"fields": ["table.rows[0][2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "name: \"resolution_match\", type: \"LLM-as-a-judge\","},
+        {"fields": ["table.rows[0][2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "name: \"links_valid\", type: \"Code\","},
+        {"fields": ["table.rows[0][2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "name: \"manual review\", type: \"Human\","},
+        {"fields": ["table.rows[1][0]", "table.rows[1][1]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "| 2. Internal | The agent drafts replies, the support team edits and sends |"},
+        {"fields": ["table.rows[1][2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "monitor: { note: \"edit_type on every trace\" },"},
+        {"fields": ["table.rows[1][2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "name: \"human_feedback\", type: \"Human\", check: \"Thumbs up or down on the draft, with optional written feedback\","},
+        {"fields": ["table.rows[1][3]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "Once drafts go out mostly unchanged across all ticket categories, the agent is ready to face customers."},
+        {"fields": ["table.rows[2][0]", "table.rows[2][1]", "table.rows[2][3]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "| 3. Customer-facing | The bot answers customers directly | Nothing, this is the end goal: the agent keeps being improved continuously in this phase |"},
+        {"fields": ["table.rows[2][2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "name: \"handoff_requested\", type: \"Decision model\","},
+        {"fields": ["table.rows[2][2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "name: \"session_outcome\", type: \"LLM-as-a-judge\","},
+        {"fields": ["table.rows[2][2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "name: \"ticket_reopened\", type: \"Ticketing event\","},
+        {"fields": ["table.rows[2][2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "name: \"data_leak\", type: \"LLM-as-a-judge\","},
+        {"fields": ["table.rows[2][2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "name: \"out_of_scope_help\", type: \"LLM-as-a-judge\","},
+        {"fields": ["table.rows[2][2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "These two evaluators come from [hard constraints](/academy/evaluate/choosing-what-to-evaluate#goals-and-hard-constraints) rather than observed failures"}
+      ],
+      "own": {
+        "table.header[2]": "Column label added for the deck. Every cell under it is pinned."
+      }
+    },
+    "example-dj": {
+      "pins": [
+        {"fields": ["title"], "file": "content/academy/examples/index.mdx", "quote": "a net-new, low-risk beta feature that goes live almost immediately and improves from listening behavior."},
+        {"fields": ["title"], "file": "content/academy/examples/music-streaming-dj.mdx", "quote": "1. The **risk of a bad output is low**."},
+        {"fields": ["columns[0].head"], "file": "content/academy/examples/music-streaming-dj.mdx", "quote": "Tracing and [monitoring](/academy/monitoring#what-you-do-with-it) form a small loop of their own. In the beginning, this is probably enough for the team to quickly improve the DJ feature."},
+        {"fields": ["columns[0].items[0]"], "file": "content/academy/examples/music-streaming-dj.mdx", "quote": "name: \"track_skipped\", type: \"Player event\","},
+        {"fields": ["columns[0].items[0]"], "file": "content/academy/examples/music-streaming-dj.mdx", "quote": "name: \"track_liked\", type: \"Player event\","},
+        {"fields": ["columns[0].items[1]"], "file": "content/academy/examples/music-streaming-dj.mdx", "quote": "name: \"dj_replaced\", type: \"Player event\", check: \"The listener turns the DJ off but keeps listening\","},
+        {"fields": ["columns[0].items[2]"], "file": "content/academy/examples/music-streaming-dj.mdx", "quote": "name: \"message_type\", type: \"LLM-as-a-judge\","},
+        {"fields": ["columns[0].items[2]"], "file": "content/academy/examples/music-streaming-dj.mdx", "quote": "<code>steering</code> is normal use of the feature and stays out of the failure counts. <code>correction</code> means the DJ's last action missed."},
+        {"fields": ["columns[1].head"], "file": "content/academy/examples/music-streaming-dj.mdx", "quote": "As the setup matures, and the team wants to have more structured testing in place, they can start building datasets and experiments on top of these signals."},
+        {"fields": ["columns[1].items[0]"], "file": "content/academy/examples/music-streaming-dj.mdx", "quote": "[A single step](/academy/datasets#what-makes-a-good-dataset) like `select-tracks` can be tested"},
+        {"fields": ["columns[1].items[1]"], "file": "content/academy/examples/music-streaming-dj.mdx", "quote": "### A/B tests on live users Some changes are hard to grade offline, like the tone of voice of the commentary."},
+        {"fields": ["bottom"], "file": "content/academy/examples/music-streaming-dj.mdx", "quote": "Skip rate alone is a risky target: a DJ optimized never to be skipped learns to play safe favorites on repeat."}
+      ]
+    },
+    "demo": {
+      "pins": [
+        {"fields": ["title", "link"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "the evaluators on the [Langfuse demo project](/docs/demo)"},
+        {"fields": ["title", "link"], "file": "content/academy/datasets/designing-great-datasets.mdx", "quote": "the datasets in the [Langfuse demo project](/docs/demo)"}
+      ],
+      "own": {
+        "items": "The presenter's checklist of what to open in the demo project. Each row points back to a slide in this deck."
+      }
+    },
+    "glossary": {
+      "pins": [
+        {"fields": ["terms[0]"], "file": "content/academy/tracing.mdx", "quote": "A trace is a structured record of what your application did for a single request"},
+        {"fields": ["terms[1]"], "file": "content/academy/tracing.mdx", "quote": "*An observation is a single step in the process. It has an input, an output, start/end time, and metadata about what happened during that step.*"},
+        {"fields": ["terms[2]"], "file": "content/academy/tracing.mdx", "quote": "| A call to a language model | `generation` |"},
+        {"fields": ["terms[2]"], "file": "content/academy/tracing.mdx", "quote": "| A step that fetches information from an external source | `retriever` |"},
+        {"fields": ["terms[2]"], "file": "content/academy/tracing.mdx", "quote": "| An invocation of a tool or function by an agent | `tool` |"},
+        {"fields": ["terms[2]"], "file": "content/academy/tracing.mdx", "quote": "| General processes | `span` |"},
+        {"fields": ["terms[3]"], "file": "content/academy/tracing.mdx", "quote": "A session then groups multiple traces together, for example all the turns in a multi-turn conversation."},
+        {"fields": ["terms[4]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "Once signals land as scores on your traces"},
+        {"fields": ["terms[4]"], "file": "content/academy/evaluate/index.mdx", "quote": "they are UI-authored Python or TypeScript evaluators that run on observations or experiments"},
+        {"fields": ["terms[4]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "Scored on the session rather than the trace, since the outcome belongs to the conversation as a whole."},
+        {"fields": ["terms[5]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "it captures things a user did or said that indicate whether the user perceives the agent's work as good or bad"},
+        {"fields": ["terms[5]"], "file": "content/academy/monitoring/index.mdx", "quote": "User signals are things users do or say that show you how they perceived an agent's output"},
+        {"fields": ["terms[6]"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "A structured way to identify how your LLM application fails by reading traces and grouping the failures into categories you can act on."},
+        {"fields": ["terms[7]"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "2. **Open coding.** Read each trace and write a free-text note about the first thing that went wrong. No predefined categories yet"},
+        {"fields": ["terms[8]"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "The output is a failure taxonomy that fits your application, paired with failure rates that tell you which categories matter most."},
+        {"fields": ["terms[9]"], "file": "content/academy/datasets/index.mdx", "quote": "A dataset is made up of items, each item represents one test case: a situation your application should be able to handle."},
+        {"fields": ["terms[9]"], "file": "content/academy/datasets/index.mdx", "quote": "Generally, an item has three fields:"},
+        {"fields": ["terms[10]"], "file": "content/academy/datasets/index.mdx", "quote": "Some evaluators check the output against a predefined expected output (reference-based)."},
+        {"fields": ["terms[11]"], "file": "content/academy/datasets/index.mdx", "quote": "is a collection of test cases that you run your application against each time you make a change (\"an experiment\")."},
+        {"fields": ["terms[12]"], "file": "content/academy/experiments/index.mdx", "quote": "| **Baseline** | Your current production system"},
+        {"fields": ["terms[13]"], "file": "content/academy/evaluate/index.mdx", "quote": "[Code evaluators](/docs/evaluation/evaluation-methods/code-evaluators) check properties that can be verified with deterministic logic. In Langfuse, they are UI-authored Python or TypeScript evaluators"},
+        {"fields": ["terms[14]"], "file": "content/academy/evaluate/index.mdx", "quote": "An [LLM-as-a-judge evaluator](/docs/evaluation/evaluation-methods/llm-as-a-judge) uses a language model to score outputs and explain its verdict."},
+        {"fields": ["terms[15]"], "file": "content/academy/evaluate/index.mdx", "quote": "A [decision model](/docs/evaluation/evaluation-methods/decision-models) also reads language, but instead of writing a verdict, it answers typed questions: yes or no, one option from a list you define, or a level on a rubric."},
+        {"fields": ["terms[16]"], "file": "content/academy/evaluate/index.mdx", "quote": "A reference-based evaluator compares the output against a predefined expected output, like a correct answer or a golden response. A reference-free evaluator assesses the output on its own, without needing a ground truth to compare against."},
+        {"fields": ["terms[17]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "- **Offline, on experiments.**"},
+        {"fields": ["terms[17]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "- **Online, on production traffic.** The evaluator scores live traces as they come in."},
+        {"fields": ["terms[18]"], "file": "content/academy/evaluate/choosing-what-to-evaluate.mdx", "quote": "Goal metrics are the ones you actively push up, guardrails catch the failures you can't afford even once, and operational metrics give you more insight into the system."},
+        {"fields": ["terms[19]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "This is done by a process called [judge calibration](/guides/llm-as-a-judge-calibration-skill), and you can use your labeled examples from earlier to do this."}
+      ],
+      "own": {
+        "title": "Section label for the reference slide."
+      }
+    },
+    "next": {
+      "pins": [
+        {"fields": ["links[0]"], "file": "content/academy/index.mdx", "quote": "# Welcome to Langfuse Academy"},
+        {"fields": ["links[0]"], "file": "content/academy/index.mdx", "quote": "_The Academy is also [available in Japanese](/academy/japan)._"},
+        {"fields": ["links[1]"], "file": "content/academy/monitoring/error-analysis.mdx", "quote": "href=\"/guides/cookbook/error-analysis-llm-applications\" topic=\"Error analysis\" lede=\"Select your sample data, build an annotation queue, cluster failure categories, quantify failure rates, and decide what to do.\""},
+        {"fields": ["links[2]"], "file": "content/academy/examples/customer-support-chatbot.mdx", "quote": "The workshop [Continuously Improving Agents With Langfuse](/guides/videos/continuously-improving-agents) walks through this loop on a live support agent: tracing, conversation signals, and online evaluators."},
+        {"fields": ["links[3]"], "file": "content/academy/evaluate/index.mdx", "quote": "href: \"/guides/llm-as-a-judge-calibration-skill\", topic: \"LLM-as-a-judge calibration\", lede: \"Test whether your judge prompt agrees with how you would label cases, and iterate until it does.\","},
+        {"fields": ["links[4]"], "file": "content/academy/evaluate/writing-evaluators.mdx", "quote": "the evaluators on the [Langfuse demo project](/docs/demo)"},
+        {"fields": ["links[5]"], "file": "content/academy/monitoring/capturing-signals.mdx", "quote": "The [Langfuse Agent Skill](/docs/api-and-data-platform/features/agent-skill) can inspect your application and existing scores, propose the signals worth capturing, and help implement the ones you choose."}
+      ],
+      "own": {
+        "title": "Section label for the closing slide."
+      }
+    }
+  }
+}

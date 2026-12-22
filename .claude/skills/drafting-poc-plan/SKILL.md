@@ -11,11 +11,13 @@ Generate a POC plan for customer: **$ARGUMENTS**
 
 ## Instructions
 
-1. Understand the customer's evaluation goals
-2. Define clear, measurable success criteria
-3. Break into phases with specific milestones
-4. Include technical validation steps
-5. Create file at `/customers/$ARGUMENTS/poc-plan.md`
+1. **Invoke `/clickhouse-best-practices` FIRST** for any schema design decisions in the Technical Approach section.
+2. Understand the customer's evaluation goals
+3. Define clear, measurable success criteria
+4. Break into phases with specific milestones
+5. Include technical validation steps
+6. Invoke `/researching-clickhouse-docs` for any ClickHouse feature referenced in the Technical Approach section. Verify feature availability in the customer's target version.
+6. Create file at `/customers/$ARGUMENTS/poc-plan.md`
 
 ## POC Plan Template
 
@@ -182,3 +184,12 @@ SELECT ...
 - [ ] Timeline is realistic
 - [ ] Risks are identified with mitigations
 - [ ] Customer resource requirements are clear
+- [ ] `/clickhouse-best-practices` invoked for schema design decisions
+- [ ] ClickHouse features in Technical Approach verified against docs
+
+## Review Before Sending
+
+- [ ] SA has reviewed schema design rationale and can explain each decision
+- [ ] Confidence levels accurate for technical approach
+- [ ] Zone B/C content flagged if plan involves undocumented patterns
+- [ ] Documentation gaps noted and verified

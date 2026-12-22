@@ -14,7 +14,8 @@ Generate training content for: **$ARGUMENTS**
 1. Identify the audience level (beginner, intermediate, advanced)
 2. Focus on practical, hands-on content
 3. Include exercises and examples
-4. Create file at `/customers/$ARGUMENTS/training-notes.md` or `/training/[topic].md`
+4. Invoke `/researching-clickhouse-docs` to verify all technical claims in training content. Wrong training content is a reputation risk - every code example and behavioral claim must be accurate.
+5. Create file at `/customers/$ARGUMENTS/training-notes.md` or `/training/[topic].md`
 
 ## Training Notes Template
 
@@ -245,3 +246,11 @@ SET send_logs_level = 'trace';
 - [ ] Exercises have clear instructions
 - [ ] Solutions provided for instructor
 - [ ] Resources are current
+- [ ] All technical claims verified against docs
+- [ ] Code examples tested or verified for correctness
+
+## Review Before Sending
+
+- [ ] SA has reviewed all technical content and can explain each concept
+- [ ] Code examples are accurate and tested
+- [ ] Documentation gaps noted and verified

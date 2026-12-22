@@ -15,6 +15,10 @@ This is a **customer-facing deliverable**. Follow `@sa-persona.md` - deliverable
 
 ## Instructions
 
+0. **If the email contains technical recommendations** (not just scheduling/logistics):
+   - Invoke `/clickhouse-best-practices` FIRST to check applicable rules
+   - Invoke `/researching-clickhouse-docs` to corroborate claims and fill gaps
+   - If either returns documentation gaps, note them in the email or flag for SA review
 1. If a full assessment or prior context exists in `customers/$ARGUMENTS/`, read it first
 2. Lead with the answer or key result  - no throat-clearing
 3. Use tables for any structured data (benchmarks, action items, comparisons)
@@ -75,6 +79,19 @@ Read `references/email-template.html` for the full HTML template with inline CSS
 - **Still ClickHouse-native** - jargon is fine, no dumbing down
 - **No em dashes** - use regular dashes (-), colons, or reword. Never use the " -" character.
 
+## Sources & Confidence Footer
+
+For emails containing technical recommendations, include an internal-only reference section at the bottom of the HTML (styled in `font-size: 12px; color: #666`). This lists the source and confidence level for each technical claim. The SA can keep it as a reference or remove it before sending.
+
+```html
+<!-- SA Internal Reference - remove before sending if desired -->
+<div style="margin-top: 32px; padding-top: 16px; border-top: 1px solid #e0e0e0; font-size: 12px; color: #666;">
+  <strong>Sources & Confidence (internal reference)</strong><br>
+  - [Recommendation 1]: [High/Medium/Low] - [rule name or doc URL]<br>
+  - [Recommendation 2]: [High/Medium/Low] - [rule name or doc URL]<br>
+</div>
+```
+
 ## Checklist
 
 - [ ] HTML uses inline CSS only (no `<style>` block in `<head>`)
@@ -85,3 +102,11 @@ Read `references/email-template.html` for the full HTML template with inline CSS
 - [ ] Sign-off present ("Best,\n[Your Name]")
 - [ ] Voice matches `@sa-persona.md` deliverable voice (email channel)
 - [ ] File saved to customer folder with date prefix
+- [ ] Technical recommendations verified against best-practices rules or docs
+- [ ] Sources & Confidence footer included for technical emails
+
+## Review Before Sending
+
+- [ ] SA has reviewed all technical claims and can explain each from memory
+- [ ] Confidence levels accurate (not inflated)
+- [ ] Any Zone B/C content flagged for extra review

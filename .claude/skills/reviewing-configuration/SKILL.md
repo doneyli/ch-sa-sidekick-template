@@ -28,7 +28,7 @@ This is a **customer-facing deliverable**. Follow `@sa-persona.md` — deliverab
    - `schema-partition-*` rules for partition-related settings
    - Any rules mentioning `max_threads`, `max_memory_usage`, `max_bytes_before_external_*`, etc.
 
-3. **Invoke `/researching-documentation`** — For any settings that need version verification or where the default changed between versions.
+3. **Invoke `/researching-clickhouse-docs`** — For any settings that need version verification or where the default changed between versions.
 
 4. **Produce the audit** — Write to `/customers/$ARGUMENTS/YYYY-MM-DD-config-review.md` using today's date.
 
@@ -60,10 +60,10 @@ This is a **customer-facing deliverable**. Follow `@sa-persona.md` — deliverab
 
 ## Settings Audit
 
-| Setting | Current Value | Default | Recommendation | Source |
-|---------|--------------|---------|----------------|--------|
-| `setting_name` | `current` | `default` | Keep / Change to X | Per rule `rule-name` |
-| `setting_name` | `current` | `default` | Keep / Change to X | Per docs [link] |
+| Setting | Current Value | Default | Recommendation | Confidence | Source |
+|---------|--------------|---------|----------------|------------|--------|
+| `setting_name` | `current` | `default` | Keep / Change to X | High/Medium/Low | Per rule `rule-name` |
+| `setting_name` | `current` | `default` | Keep / Change to X | High/Medium/Low | Per docs [link] |
 
 ---
 
@@ -157,10 +157,18 @@ Prioritized list of all changes:
 ## Checklist
 
 - [ ] `/clickhouse-best-practices` was invoked for settings-related rules
-- [ ] `/researching-documentation` was invoked for version-dependent settings
+- [ ] `/researching-clickhouse-docs` was invoked for version-dependent settings
 - [ ] All provided config files were reviewed
 - [ ] Settings audit table is complete (every non-default setting listed)
 - [ ] Findings are grouped by severity (Critical / Should Change / Acceptable)
 - [ ] Every recommendation includes copy-paste ready config or SQL
 - [ ] Cloud vs. self-managed distinction is noted
 - [ ] Missing information section lists what we'd still want to see
+- [ ] Confidence levels on all setting recommendations
+
+## Review Before Sending
+
+- [ ] SA has reviewed all configuration recommendations
+- [ ] Confidence levels accurate for each setting
+- [ ] Zone B/C flags addressed for non-standard configurations
+- [ ] Documentation gaps noted and verified

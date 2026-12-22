@@ -11,12 +11,13 @@ Generate architecture review for: **$ARGUMENTS**
 
 ## Instructions
 
-1. **FIRST**: Invoke `/researching-documentation` with key architecture questions:
+1. **FIRST**: Invoke `/researching-clickhouse-docs` with key architecture questions:
    - Focus on design patterns, scalability features, and operational concerns relevant to the review
    - Review the research output for documented best practices and known gaps
 2. Invoke `/clickhouse-best-practices` for applicable rules
 3. Evaluate architecture against ClickHouse design principles
-4. Create file at `/customers/$ARGUMENTS/architecture-review.md`
+4. For each major recommendation (sharding strategy, engine selection, replication topology), present at least two options with pros/cons. Include a `**Confidence:** [High/Medium/Low]` tag per recommendation.
+5. Create file at `/customers/$ARGUMENTS/architecture-review.md`
 
 ## Architecture Review Template
 
@@ -219,6 +220,12 @@ CREATE TABLE ...
 2. [Step 2]
 3. [Step 3]
 
+### Scale Projection
+
+**At projected 6-month growth**: [Which recommendations still hold, which need revisiting]
+
+**At projected 12-month growth**: [Which recommendations change, what new considerations emerge]
+
 ---
 
 ## Next Steps
@@ -249,3 +256,11 @@ Depending on the review scope, emphasize:
 - [ ] Operational aspects covered
 - [ ] Recommendations prioritized (citing documented vs inferred guidance)
 - [ ] Next steps defined
+- [ ] Confidence levels on all recommendations
+- [ ] Tradeoffs presented for major design decisions
+- [ ] Scale projection considered
+
+## Review Before Sending
+
+- [ ] SA has reviewed all architecture recommendations
+- [ ] Tradeoffs clearly communicated for each major decision

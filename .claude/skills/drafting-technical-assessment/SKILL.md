@@ -15,9 +15,10 @@ This is a **customer-facing deliverable**. Follow `@sa-persona.md` — deliverab
 
 ## Instructions
 
-1. **FIRST**: Invoke `/researching-documentation` with the customer's core question/issue
+1. **FIRST**: Invoke `/researching-clickhouse-docs` with the customer's core question/issue
    - Review the research output for documented facts, inferences, and gaps
    - This ensures thorough multi-pass documentation search before analysis
+   - If docs research returns documentation gaps on critical topics, invoke `/researching-slack` with the gaps to search for engineering-confirmed guidance
 2. **SECOND**: Invoke `/clickhouse-best-practices` skill to identify all applicable rules
 3. Create assessment file at `/customers/$ARGUMENTS/assessment.md`
 4. Follow the template structure below
@@ -31,6 +32,7 @@ This is a **customer-facing deliverable**. Follow `@sa-persona.md` — deliverab
 **Date**: [Current date]
 **ClickHouse Version**: [Ask if unknown]
 **Deployment**: Cloud / Self-managed
+**Zone Classification**: [A/B/C] - [brief basis]
 
 ---
 
@@ -103,18 +105,26 @@ This is a **customer-facing deliverable**. Follow `@sa-persona.md` — deliverab
 1. **[Action]** - [Brief description]
    - Per `rule-name`: [Citation]
    - Min version: [X.X if applicable]
+   - **Confidence:** [High/Medium/Low] - [basis: rule name or doc URL]
+   - **Tradeoff:** [What you gain vs. what you give up]
    ```sql
    -- Example SQL
    ```
 
 ### High Priority
 1. **[Action]** - [Brief description]
+   - **Confidence:** [High/Medium/Low] - [basis: rule name or doc URL]
+   - **Tradeoff:** [What you gain vs. what you give up]
 
 ### Medium Priority
 1. **[Action]** - [Brief description]
+   - **Confidence:** [High/Medium/Low] - [basis: rule name or doc URL]
+   - **Tradeoff:** [What you gain vs. what you give up]
 
 ### Nice-to-Have
 1. **[Action]** - [Brief description]
+   - **Confidence:** [High/Medium/Low] - [basis: rule name or doc URL]
+   - **Tradeoff:** [What you gain vs. what you give up]
 
 ---
 
@@ -177,3 +187,11 @@ SELECT ... FROM system.query_log ...
 - [ ] SQL examples are copy-paste ready
 - [ ] Rollback strategy is included for schema changes
 - [ ] Validation queries are provided
+- [ ] Zone classification stated
+- [ ] Confidence levels on all recommendations
+- [ ] Tradeoffs explicit for design decisions
+
+## Review Before Sending
+
+- [ ] SA has reviewed Zone B/C sections with extra scrutiny
+- [ ] SA can explain every recommendation from memory

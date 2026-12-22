@@ -11,9 +11,11 @@ Generate migration guide for: **$ARGUMENTS**
 
 ## Instructions
 
-1. Understand the migration scope (schema change, version upgrade, data migration)
-2. Document step-by-step process with rollback options
-3. Create file at `/customers/$ARGUMENTS/migration-guide.md`
+0. **Invoke `/clickhouse-best-practices` FIRST** for any schema design decisions in the target state.
+1. **Invoke `/researching-clickhouse-docs`** with the migration topic (e.g., "ATTACH PARTITION FROM compatibility", "BACKUP TABLE syntax and limitations", "clickhouse-copier configuration"). Verify every recommended migration method is documented and available in the customer's ClickHouse version.
+2. Understand the migration scope (schema change, version upgrade, data migration)
+3. Document step-by-step process with rollback options
+4. Create file at `/customers/$ARGUMENTS/migration-guide.md`
 
 ## Migration Guide Template
 
@@ -215,12 +217,12 @@ RESTORE TABLE [table_name] FROM Disk('backups', '[backup_name]');
 
 ## Risk Assessment
 
-| Risk | Impact | Likelihood | Mitigation |
-|------|--------|------------|------------|
-| Data loss | High | Low | Backup before migration |
-| Extended downtime | Medium | Medium | Test migration timing in staging |
-| Query performance regression | Medium | Medium | Test queries before swap |
-| Ingestion failures | High | Low | Coordinate with pipeline team |
+| Risk | Impact | Likelihood | Confidence | Mitigation |
+|------|--------|------------|------------|------------|
+| Data loss | High | Low | High | Backup before migration |
+| Extended downtime | Medium | Medium | Medium | Test migration timing in staging |
+| Query performance regression | Medium | Medium | Medium | Test queries before swap |
+| Ingestion failures | High | Low | High | Coordinate with pipeline team |
 
 ---
 
@@ -290,11 +292,26 @@ RESTORE TABLE [table_name] FROM Disk('backups', '[backup_name]');
 - Consider network transfer time
 - Plan for DNS/endpoint changes
 
+## Sources
+
+Include a "Documentation References" section at the end of the migration guide listing the doc URL for each migration method used (e.g., BACKUP TABLE, ATTACH PARTITION, clickhouse-copier).
+
 ## Checklist
 
+- [ ] `/clickhouse-best-practices` invoked for schema design decisions
+- [ ] `/researching-clickhouse-docs` invoked for migration methods
+- [ ] Every migration command verified against docs for version compatibility
 - [ ] Backup strategy defined
 - [ ] Rollback procedure documented
 - [ ] Steps are copy-paste ready
 - [ ] Verification queries included
 - [ ] Timing estimates provided
-- [ ] Risks identified
+- [ ] Risks identified with confidence levels
+- [ ] Documentation References section with URLs
+
+## Review Before Sending
+
+- [ ] SA has verified rollback procedure is safe for the specific data volume
+- [ ] SA has confirmed migration commands available in customer's CH version
+- [ ] Any Zone B/C aspects flagged (e.g., petabyte-scale data migration)
+- [ ] SA can explain every step from memory
